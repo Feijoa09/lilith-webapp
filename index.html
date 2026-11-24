@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Лилит — Получить кристалл</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(ellipse at top, #1a0533 0%, #0d001a 60%, #000 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    /* Звёзды на фоне */
+    .stars {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .star {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fff;
+      border-radius: 50%;
+      animation: twinkle var(--d, 3s) infinite alternate;
+      opacity: var(--o, 0.6);
+    }
+    @keyframes twinkle {
+      from { opacity: var(--o, 0.6); transform: scale(1); }
+      to   { opacity: 0.1; transform: scale(0.5); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      padding: 32px 24px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Аватар Лилит */
+    .avatar {
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #6b21a8, #9333ea, #c026d3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 48px;
+      box-shadow: 0 0 40px rgba(147, 51, 234, 0.6);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(147,51,234,0.6); }
+      50%       { box-shadow: 0 0 70px rgba(147,51,234,0.9); }
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #c084fc, #e879f9, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #c4b5fd;
+      line-height: 1.5;
+    }
+
+    /* Кристалл-приз */
+    .reward-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(147,51,234,0.2);
+      border: 1px solid rgba(192,132,252,0.4);
+      border-radius: 16px;
+      padding: 14px 24px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #e9d5ff;
+    }
+    .reward-badge .gem { font-size: 28px; }
+
+    /* Кнопка */
+    #watchBtn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #7c3aed, #9333ea, #a855f7);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(147,51,234,0.5);
+      transition: transform 0.15s, box-shadow 0.15s;
+      letter-spacing: 0.3px;
+    }
+    #watchBtn:active { transform: scale(0.97); }
+    #watchBtn:disabled {
+      background: linear-gradient(135deg, #4c1d95, #5b21b6);
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    /* Статусное сообщение */
+    #status {
+      font-size: 14px;
+      color: #a78bfa;
+      min-height: 20px;
+      transition: opacity 0.3s;
+    }
+
+    /* Экран успеха */
+    #successScreen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: fadeIn 0.5s ease;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .success-icon {
+      font-size: 72px;
+      animation: bounceIn 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
+    }
+    @keyframes bounceIn {
+      0%   { transform: scale(0); }
+      80%  { transform: scale(1.15); }
+      100% { transform: scale(1); }
+    }
+    .success-title {
+      font-size: 26px;
+      font-weight: 800;
+      background: linear-gradient(90deg, #34d399, #6ee7b7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .success-text {
+      font-size: 15px;
+      color: #a7f3d0;
+      line-height: 1.6;
+    }
+    .close-btn {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 24px rgba(16,185,129,0.4);
+    }
+
+    /* Экран ошибки */
+    #errorScreen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .error-text { font-size: 15px; color: #fca5a5; }
+    .retry-btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<!-- Звёздное небо -->
+<div class="stars" id="stars"></div>
+
+<div class="container" id="mainScreen">
+  <div class="avatar">🔮</div>
+  <h1>Получи кристалл от Лилит</h1>
+  <p class="subtitle">Посмотри короткую рекламу от наших партнёров — и я начислю тебе кристалл прямо сейчас ✨</p>
+
+  <div class="reward-badge">
+    <span class="gem">💎</span>
+    <span>+1 кристалл за просмотр</span>
+  </div>
+
+  <button id="watchBtn" onclick="startAd()">
+    📺 Смотреть рекламу
+  </button>
+  <div id="status"></div>
+</div>
+
+<!-- Экран успеха -->
+<div class="container" id="successScreen">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Кристалл получен!</div>
+  <p class="success-text">
+    Лилит уже всё видит — <strong>+1 кристалл 💎</strong> добавлен на твой баланс.<br><br>
+    Закрой это окно и возвращайся к раскладам ☕️
+  </p>
+  <button class="close-btn" onclick="closeApp()">✨ Закрыть и вернуться</button>
+</div>
+
+<!-- Экран ошибки -->
+<div class="container" id="errorScreen">
+  <div style="font-size:48px">😕</div>
+  <p class="error-text">Реклама не загрузилась. Попробуй ещё раз или вернись позже.</p>
+  <button class="retry-btn" onclick="retry()">Попробовать снова</button>
+  <button class="close-btn" style="background:rgba(255,255,255,0.1);box-shadow:none;border:1px solid rgba(255,255,255,0.2)" onclick="closeApp()">Закрыть</button>
+</div>
+
+<script>
+  // ── Инициализация Telegram WebApp ──────────────────────────────────
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor('#1a0533');
+  tg.setBackgroundColor('#0d001a');
+
+  // ── Звёзды ──────────────────────────────────────────────────────────
+  const starsEl = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*0.7}`;
+    starsEl.appendChild(s);
+  }
+
+  // ── AdsGram ─────────────────────────────────────────────────────────
+  // blockId берётся из параметра URL (?blockId=...) или из значения по умолчанию
+  const params   = new URLSearchParams(window.location.search);
+  const blockId  = params.get('blockId') || 'bot-61719';
+  const AdController = window.Adsgram
+    ? window.Adsgram.init({ blockId: blockId, debug: false, debugBannerType: 'FullscreenMedia' })
+    : null;
+
+  let adStarted = false;
+
+  function startAd() {
+    if (adStarted) return;
+    adStarted = true;
+
+    const btn    = document.getElementById('watchBtn');
+    const status = document.getElementById('status');
+    btn.disabled = true;
+    btn.textContent = '⏳ Загружаем рекламу...';
+    status.textContent = 'Пожалуйста, подожди немного...';
+
+    if (!AdController) {
+      status.textContent = 'SDK не загружен. Попробуй позже.';
+      showError();
+      return;
+    }
+
+    AdController.show()
+      .then(() => {
+        // Пользователь досмотрел — отправляем данные боту
+        showSuccess();
+        tg.sendData(JSON.stringify({ action: 'ad_watched', rewarded: true }));
+      })
+      .catch((err) => {
+        console.error('AdsGram error:', err);
+        showError();
+        adStarted = false;
+        btn.disabled = false;
+        btn.textContent = '📺 Смотреть рекламу';
+      });
+  }
+
+  function showSuccess() {
+    document.getElementById('mainScreen').style.display  = 'none';
+    document.getElementById('errorScreen').style.display = 'none';
+    const sc = document.getElementById('successScreen');
+    sc.style.display = 'flex';
+  }
+
+  function showError() {
+    document.getElementById('mainScreen').style.display = 'none';
+    const ec = document.getElementById('errorScreen');
+    ec.style.display = 'flex';
+  }
+
+  function retry() {
+    document.getElementById('errorScreen').style.display = 'none';
+    document.getElementById('mainScreen').style.display  = 'flex';
+    document.getElementById('status').textContent = '';
+  }
+
+  function closeApp() {
+    tg.close();
+  }
+</script>
+</body>
+</html>
