@@ -10,10 +10,10 @@
     * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     :root {
-      --bg1: #1a0836;
-      --bg2: #0c031c;
-      --card: rgba(255, 255, 255, 0.06);
-      --border: rgba(196, 154, 255, 0.24);
+      --bg1: #180830;
+      --bg2: #0b031a;
+      --card: rgba(255, 255, 255, 0.055);
+      --border: rgba(196, 154, 255, 0.22);
       --accent: #9333ea;
       --accent2: #ec4899;
       --text: #faf5ff;
@@ -23,15 +23,15 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.26) 0%, transparent 45%),
-        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 18% 0%, rgba(168, 85, 247, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 85% 18%, rgba(236, 72, 153, 0.14) 0%, transparent 40%),
         linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 65%, #05000d 100%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 16px 14px 36px;
+      padding: 14px 12px 32px;
       overflow-x: hidden;
     }
 
@@ -48,11 +48,11 @@
       background: #fff;
       border-radius: 50%;
       animation: twinkle var(--d, 3s) infinite alternate;
-      opacity: var(--o, 0.5);
+      opacity: var(--o, 0.45);
     }
     @keyframes twinkle {
-      from { opacity: var(--o, 0.5); transform: scale(1); }
-      to   { opacity: 0.1; transform: scale(0.5); }
+      from { opacity: var(--o, 0.45); transform: scale(1); }
+      to   { opacity: 0.08; transform: scale(0.5); }
     }
 
     .app {
@@ -62,7 +62,7 @@
       max-width: 440px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
     }
 
     /* Header */
@@ -70,26 +70,26 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 2px;
+      padding: 2px 2px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
     }
     .logo {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: linear-gradient(135deg, #6b21a8, #9333ea, #db2777);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 21px;
-      box-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
+      font-size: 20px;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.45);
     }
     .brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: -0.2px;
       background: linear-gradient(90deg, #f3e8ff, #f9a8d4);
@@ -97,15 +97,15 @@
       -webkit-text-fill-color: transparent;
     }
     .brand-sub {
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--muted);
     }
     .user-chip {
       font-size: 12px;
       color: #e9d5ff;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid var(--border);
-      padding: 6px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       max-width: 130px;
       white-space: nowrap;
@@ -117,10 +117,10 @@
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: 5px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 4px;
     }
     .tab-btn {
@@ -128,7 +128,7 @@
       background: transparent;
       color: var(--muted);
       padding: 10px 6px;
-      border-radius: 12px;
+      border-radius: 11px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
@@ -137,7 +137,7 @@
     .tab-btn.active {
       background: linear-gradient(135deg, #7c3aed, #a855f7);
       color: #fff;
-      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.42);
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.4);
     }
 
     /* Panels */
@@ -145,32 +145,32 @@
       display: none;
       flex-direction: column;
       gap: 12px;
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.2s ease;
     }
     .panel.active { display: flex; }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
     .box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 16px;
       backdrop-filter: blur(12px);
     }
 
     h2 {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
     }
     p.desc {
-      font-size: 14px;
+      font-size: 13.5px;
       color: var(--muted);
-      line-height: 1.5;
+      line-height: 1.48;
     }
 
     /* Tarot card */
@@ -181,14 +181,17 @@
       margin: 14px 0 12px;
     }
     .tarot-card {
-      width: 215px;
-      height: 315px;
+      width: 210px;
+      height: 308px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
     }
-    .tarot-card.flipped { transform: rotateY(180deg); }
+    .tarot-card.flipped {
+      transform: rotateY(180deg);
+      cursor: default;
+    }
     .card-face {
       position: absolute;
       inset: 0;
@@ -260,11 +263,11 @@
     .advice-box {
       display: none;
       margin-top: 8px;
-      padding: 14px 15px;
-      border-radius: 15px;
+      padding: 13px 14px;
+      border-radius: 14px;
       background: rgba(168, 85, 247, 0.14);
       border: 1px solid rgba(192, 132, 252, 0.32);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.55;
       color: #f5f3ff;
     }
@@ -277,21 +280,21 @@
       border: 1px solid rgba(244, 114, 182, 0.3);
       padding: 3px 9px;
       border-radius: 999px;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     /* Buttons */
     .btn {
       width: 100%;
-      padding: 14px 16px;
+      padding: 13px 15px;
       border: none;
       border-radius: 14px;
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
       color: #fff;
       background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
-      box-shadow: 0 5px 20px rgba(147, 51, 234, 0.38);
+      box-shadow: 0 5px 18px rgba(147, 51, 234, 0.36);
       transition: transform 0.15s, opacity 0.15s;
     }
     .btn:active { transform: scale(0.98); }
@@ -303,46 +306,60 @@
       color: #f3e8ff;
     }
 
-    /* Matrix calculator + SVG Diagram */
-    .input-row {
-      display: flex;
+    /* Matrix calculator + Dark Mystic SVG Diagram */
+    .matrix-controls {
+      display: grid;
+      grid-template-columns: 1fr auto;
       gap: 8px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
     .date-input {
-      flex: 1;
-      padding: 13px 14px;
+      min-width: 0;
+      padding: 12px 13px;
       border-radius: 12px;
       border: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.32);
+      background: rgba(0, 0, 0, 0.36);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
+      font-weight: 600;
       outline: none;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.8px;
+      text-align: center;
     }
-    .date-input:focus { border-color: #c084fc; }
+    .date-input:focus {
+      border-color: #c084fc;
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+    .btn-calc {
+      width: auto;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+    }
 
     .matrix-result {
       display: none;
-      margin-top: 12px;
+      margin-top: 10px;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
-    /* Classic white-card Octagram container (crystal clear readability!) */
+    /* Sleek Dark Obsidian-Glass Octagram Container */
     .diagram-card {
-      background: #ffffff;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(124, 58, 237, 0.22) 0%, rgba(18, 6, 38, 0.96) 72%);
       border-radius: 18px;
-      padding: 8px 6px 6px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-      border: 1px solid rgba(196, 154, 255, 0.4);
+      padding: 10px 6px 8px;
+      border: 1px solid rgba(196, 154, 255, 0.34);
+      box-shadow: inset 0 0 30px rgba(147, 51, 234, 0.14), 0 10px 28px rgba(0, 0, 0, 0.45);
     }
     .diagram-hint {
       text-align: center;
-      font-size: 11px;
-      color: #6b21a8;
-      margin-bottom: 2px;
-      font-weight: 600;
+      font-size: 11.5px;
+      color: #d8b4fe;
+      margin-bottom: 4px;
+      font-weight: 500;
+      opacity: 0.9;
     }
     #matrixSvg {
       width: 100%;
@@ -352,14 +369,8 @@
     }
     .m-node {
       cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-    .m-node:hover circle {
-      filter: drop-shadow(0 0 4px rgba(147, 51, 234, 0.65));
     }
     .m-node.selected circle.ring-hl {
-      stroke: #9333ea;
-      stroke-width: 3;
       opacity: 1;
     }
 
@@ -367,8 +378,8 @@
     .node-inspector {
       padding: 13px 14px;
       border-radius: 15px;
-      background: rgba(168, 85, 247, 0.16);
-      border: 1px solid rgba(192, 132, 252, 0.38);
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.2), rgba(236, 72, 153, 0.12));
+      border: 1px solid rgba(216, 180, 254, 0.35);
       font-size: 13.5px;
       line-height: 1.5;
       color: #faf5ff;
@@ -378,7 +389,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
     .node-inspector .ni-role {
       font-size: 11px;
@@ -388,7 +399,7 @@
       color: #f0abfc;
     }
     .node-inspector .ni-arc {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 800;
       color: #fff;
       margin-bottom: 4px;
@@ -402,16 +413,16 @@
     .m-pill {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
-      border-radius: 13px;
+      border-radius: 14px;
       padding: 10px 11px;
     }
-    .m-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .m-val { font-size: 14px; font-weight: 700; color: #fff; }
-    .m-sub { font-size: 11px; color: #e9d5ff; opacity: 0.78; margin-top: 2px; }
+    .m-label { font-size: 11.5px; color: var(--muted); margin-bottom: 3px; font-weight: 600; }
+    .m-val { font-size: 14.5px; font-weight: 800; color: #fff; letter-spacing: 0.4px; }
+    .m-sub { font-size: 11px; color: #e9d5ff; opacity: 0.75; margin-top: 2px; }
 
     /* Chakra table */
     .chakra-box {
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.045);
       border: 1px solid var(--border);
       border-radius: 15px;
       padding: 12px;
@@ -425,13 +436,13 @@
     .chakra-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12px;
+      font-size: 12.5px;
     }
     .chakra-table th {
       text-align: left;
       color: var(--muted);
       font-weight: 600;
-      padding: 4px 4px 6px;
+      padding: 4px 4px 7px;
       border-bottom: 1px solid rgba(196, 154, 255, 0.2);
     }
     .chakra-table th:not(:first-child),
@@ -439,21 +450,22 @@
       text-align: center;
     }
     .chakra-table td {
-      padding: 5px 4px;
+      padding: 6px 4px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       color: #f5f3ff;
     }
     .chakra-table tr:last-child td {
       border-bottom: none;
-      font-weight: 700;
+      font-weight: 800;
       color: #f0abfc;
+      padding-top: 8px;
     }
     .ch-dot {
       display: inline-block;
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      margin-right: 6px;
+      margin-right: 7px;
       vertical-align: middle;
     }
 
@@ -489,7 +501,7 @@
       margin-top: 8px;
       font-size: 13px;
       text-align: center;
-      min-height: 18px;
+      min-height: 16px;
       color: var(--muted);
       line-height: 1.45;
     }
@@ -506,8 +518,8 @@
     .footer-link {
       text-align: center;
       font-size: 12px;
-      color: rgba(196, 181, 253, 0.65);
-      margin-top: 4px;
+      color: rgba(196, 181, 253, 0.6);
+      margin-top: 2px;
     }
   </style>
 </head>
@@ -533,18 +545,18 @@
     <button class="tab-btn" id="tab-reward" onclick="switchTab('reward')">💎 Кристалл</button>
   </div>
 
-  <!-- 1. Бесплатная Карта Таро -->
+  <!-- 1. Бесплатная Карта Таро (1 раз в день, без бесконечной перетяжки!) -->
   <section class="panel active" id="panel-card">
     <div class="box">
       <h2>Карта дня</h2>
-      <p class="desc">Нажми на карту — получишь бесплатную подсказку и настрой на сегодняшний день ✨</p>
+      <p class="desc" id="cardSubDesc">Нажми на карту — откроется твоя бесплатная карта дня с советом ✨</p>
 
       <div class="tarot-stage">
-        <div class="tarot-card" id="tarotCard" onclick="drawTarotCard(false)">
+        <div class="tarot-card" id="tarotCard" onclick="openDailyCardOnly()">
           <div class="card-face card-back">
             <div class="card-back-frame"></div>
             <div class="card-back-ornament">🌙</div>
-            <div class="card-back-hint">Нажми, чтобы открыть свою карту</div>
+            <div class="card-back-hint">Нажми, чтобы открыть карту дня</div>
           </div>
           <div class="card-face card-front">
             <div class="card-num" id="cardNum">АРКАН</div>
@@ -557,7 +569,7 @@
 
       <div class="advice-box" id="cardAdvice"></div>
 
-      <button class="btn" id="drawBtn" onclick="drawTarotCard(false)" style="margin-top: 12px;">
+      <button class="btn" id="drawBtn" onclick="onCardButtonClick()" style="margin-top: 12px;">
         🃏 Открыть карту дня
       </button>
     </div>
@@ -571,17 +583,17 @@
   <section class="panel" id="panel-matrix">
     <div class="box">
       <h2>Матрица Судьбы</h2>
-      <p class="desc">Введи дату рождения — построится твоя полная схема Матрицы с 32 точками и таблицей чакр.</p>
+      <p class="desc">Введи дату рождения — построится твоя полная схема Матрицы с 32 точками и чакрами.</p>
 
-      <div class="input-row">
+      <div class="matrix-controls">
         <input class="date-input" id="birthInput" type="text" inputmode="numeric" placeholder="23.06.1988" maxlength="10" />
-        <button class="btn" style="width:auto;padding:12px 18px;" onclick="calcMatrix()">Построить</button>
+        <button class="btn btn-calc" onclick="calcMatrix()">Построить</button>
       </div>
       <div class="status-msg" id="matrixErr"></div>
 
       <div class="matrix-result" id="matrixResult">
         <div class="diagram-card">
-          <div class="diagram-hint">Нажми на любой кружок на схеме, чтобы увидеть расшифровку ✨</div>
+          <div class="diagram-hint">Нажми на любой кружок на схеме для расшифровки ✨</div>
           <svg id="matrixSvg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg>
         </div>
 
@@ -654,8 +666,8 @@
     tg.ready();
     tg.expand();
     try {
-      tg.setHeaderColor('#1a0836');
-      tg.setBackgroundColor('#0c031c');
+      tg.setHeaderColor('#180830');
+      tg.setBackgroundColor('#0b031a');
     } catch (e) {}
     const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
     if (u && u.first_name) {
@@ -674,7 +686,7 @@
   for (let i = 0; i < 65; i++) {
     const s = document.createElement('div');
     s.className = 'star';
-    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.25+Math.random()*0.65}`;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.2+Math.random()*0.6}`;
     starsEl.appendChild(s);
   }
 
@@ -736,7 +748,7 @@
     B3: 'Сердечная гармония · Анахата',
     C1: 'Вход в денежный канал · Свадхистана',
     C2: 'Материальные навыки и привычки',
-    D1: 'Вход в канал отношений и кармического хвоста · Свадхистана',
+    D1: 'Вход в канал отношений и хвоста · Свадхистана',
     D2: 'Сюжет кармического хвоста',
     K: 'Ключевая точка стыка отношений и денег',
     L: 'Канал отношений и любви ❤️',
@@ -756,51 +768,54 @@
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  let drawn = false;
-  function drawTarotCard(isInitialRestore) {
-    const cardEl = document.getElementById('tarotCard');
+  // ── Карта дня: открывается 1 раз в день; повторный клик по карте её НЕ меняет! ──
+  let dailyOpened = false;
+
+  function openDailyCardOnly() {
+    if (dailyOpened) return; // Нажатие на уже открытую карту ничего не меняет
+    haptic('medium');
     const storageKey = 'lilith_daily_card_' + todayKey();
-    let idx;
-    let isDaily = false;
-
-    if (!drawn) {
-      const savedIdx = localStorage.getItem(storageKey);
-      if (savedIdx !== null && MAJOR_ARCANA[Number(savedIdx)]) {
-        idx = Number(savedIdx);
-        isDaily = true;
-      } else {
-        idx = Math.floor(Math.random() * MAJOR_ARCANA.length);
-        localStorage.setItem(storageKey, String(idx));
-        isDaily = true;
-      }
-    } else {
-      idx = Math.floor(Math.random() * MAJOR_ARCANA.length);
+    let idx = localStorage.getItem(storageKey);
+    if (idx === null || !MAJOR_ARCANA[Number(idx)]) {
+      idx = String(Math.floor(Math.random() * MAJOR_ARCANA.length));
+      localStorage.setItem(storageKey, idx);
     }
-
-    if (!isInitialRestore) haptic('medium');
-    const item = MAJOR_ARCANA[idx];
-
-    if (drawn) {
-      cardEl.classList.remove('flipped');
-      setTimeout(() => applyCard(item, cardEl, false), 260);
-    } else {
-      applyCard(item, cardEl, isDaily);
-      drawn = true;
-    }
+    const item = MAJOR_ARCANA[Number(idx)];
+    applyDailyCard(item);
+    dailyOpened = true;
   }
 
-  function applyCard(item, cardEl, isDaily) {
+  function applyDailyCard(item) {
+    const cardEl = document.getElementById('tarotCard');
     document.getElementById('cardNum').textContent = 'АРКАН ' + item.num;
     document.getElementById('cardIcon').textContent = item.icon;
     document.getElementById('cardName').textContent = item.name;
     document.getElementById('cardKw').textContent = item.kw;
     const adv = document.getElementById('cardAdvice');
-    const badge = isDaily ? '<div class="daily-tag">✨ Карта дня</div><br>' : '<div class="daily-tag">🃏 Дополнительная карта</div><br>';
-    adv.innerHTML = badge + item.advice;
+    adv.innerHTML = `<div class="daily-tag">✨ Твоя карта дня</div><br>${item.advice}`;
     adv.style.display = 'block';
     cardEl.classList.add('flipped');
-    document.getElementById('drawBtn').textContent = '🔄 Вытянуть дополнительную карту';
+    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта. Новую карту можно вытянуть в боте ✨';
+    document.getElementById('drawBtn').textContent = '🃏 Дополнительная карта в боте (1 💎)';
   }
+
+  function onCardButtonClick() {
+    if (!dailyOpened) {
+      openDailyCardOnly();
+    } else {
+      // Переход в бота — там списывается 1 кристалл (или бесплатно по VIP)
+      openBot('new_card');
+    }
+  }
+
+  // Если сегодня карта уже была открыта — сразу показываем её без повторного рандома
+  (function restoreDailyCardIfOpened() {
+    const saved = localStorage.getItem('lilith_daily_card_' + todayKey());
+    if (saved !== null && MAJOR_ARCANA[Number(saved)]) {
+      applyDailyCard(MAJOR_ARCANA[Number(saved)]);
+      dailyOpened = true;
+    }
+  })();
 
   // Авто-подстановка точек при вводе даты рождения
   const birthInput = document.getElementById('birthInput');
@@ -815,8 +830,10 @@
     birthInput.value = formatted;
   });
 
+  const params = new URLSearchParams(window.location.search);
+  const dobParam = (params.get('dob') || '').trim();
   const savedBirth = localStorage.getItem('lilith_birth_date');
-  birthInput.value = savedBirth || '23.06.1988';
+  birthInput.value = dobParam || savedBirth || '23.06.1988';
 
   // ── Канонический калькулятор Матрицы Судьбы (совпадает с lilith_matrix.py) ──
   function digitsSum(n) {
@@ -880,12 +897,12 @@
     const spiritual = reduce22(personal + social);
 
     const chakras = [
-      { name: 'Сахасрара', color: '#9333ea', x: p.A, y: p.B },
-      { name: 'Аджна',     color: '#2563eb', x: p.A2, y: p.B2 },
-      { name: 'Вишудха',   color: '#0ea5e9', x: p.A1, y: p.B1 },
+      { name: 'Сахасрара', color: '#a855f7', x: p.A, y: p.B },
+      { name: 'Аджна',     color: '#3b82f6', x: p.A2, y: p.B2 },
+      { name: 'Вишудха',   color: '#38bdf8', x: p.A1, y: p.B1 },
       { name: 'Анахата',   color: '#22c55e', x: p.A3, y: p.B3 },
-      { name: 'Манипура',  color: '#eab308', x: p.E, y: p.E },
-      { name: 'Свадхистана', color: '#f97316', x: p.C1, y: p.D1 },
+      { name: 'Манипура',  color: '#facc15', x: p.E, y: p.E },
+      { name: 'Свадхистана', color: '#fb923c', x: p.C1, y: p.D1 },
       { name: 'Муладхара', color: '#ef4444', x: p.C, y: p.D }
     ].map((c) => ({ ...c, emo: reduce22(c.x + c.y) }));
 
@@ -911,10 +928,9 @@
   function renderMatrixSVG(data) {
     const p = data.p;
     const CX = 250, CY = 250;
-    const R = 186;
-    const D = R * Math.SQRT1_2; // ~131.5
+    const R = 184;
+    const D = R * Math.SQRT1_2;
 
-    // Координаты 8 вершин
     const V = {
       A: [CX - R, CY],
       B: [CX, CY - R],
@@ -929,75 +945,73 @@
     const lerp = (pt1, pt2, t) => [pt1[0] + (pt2[0] - pt1[0]) * t, pt1[1] + (pt2[1] - pt1[1]) * t];
     const center = [CX, CY];
 
-    // Все 32 узла с точными позициями, цветами чакр и радиусами как на классической схеме
+    // Тёмно-мистическая, контрастная палитра для 32 узлов
+    const darkNode = { fill: '#221040', stroke: '#c4b5fd', text: '#f5f3ff' };
     const nodes = [
-      // Внешние углы (главный крест)
-      { key: 'A', pos: V.A, r: 21, fill: '#9333ea', stroke: '#ffffff', text: '#ffffff', fs: 18 },
-      { key: 'B', pos: V.B, r: 21, fill: '#9333ea', stroke: '#ffffff', text: '#ffffff', fs: 18 },
-      { key: 'C', pos: V.C, r: 21, fill: '#dc2626', stroke: '#ffffff', text: '#ffffff', fs: 18 },
-      { key: 'D', pos: V.D, r: 21, fill: '#dc2626', stroke: '#ffffff', text: '#ffffff', fs: 18 },
+      // Главный крест
+      { key: 'A', pos: V.A, r: 22, fill: '#9333ea', stroke: '#f3e8ff', text: '#ffffff', fs: 18 },
+      { key: 'B', pos: V.B, r: 22, fill: '#9333ea', stroke: '#f3e8ff', text: '#ffffff', fs: 18 },
+      { key: 'C', pos: V.C, r: 22, fill: '#dc2626', stroke: '#fee2e2', text: '#ffffff', fs: 18 },
+      { key: 'D', pos: V.D, r: 22, fill: '#dc2626', stroke: '#fee2e2', text: '#ffffff', fs: 18 },
 
-      // Внешние углы (родовой квадрат)
-      { key: 'F', pos: V.F, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
-      { key: 'G', pos: V.G, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
-      { key: 'H', pos: V.H, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
-      { key: 'I', pos: V.I, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
+      // Родовой квадрат
+      { key: 'F', pos: V.F, r: 19, ...darkNode, fs: 16 },
+      { key: 'G', pos: V.G, r: 19, ...darkNode, fs: 16 },
+      { key: 'H', pos: V.H, r: 19, ...darkNode, fs: 16 },
+      { key: 'I', pos: V.I, r: 19, ...darkNode, fs: 16 },
 
       // Ось A -> E (слева)
-      { key: 'A2', pos: lerp(V.A, center, 0.21), r: 13, fill: '#1d4ed8', stroke: '#ffffff', text: '#ffffff', fs: 11 },
-      { key: 'A1', pos: lerp(V.A, center, 0.37), r: 11, fill: '#0ea5e9', stroke: '#ffffff', text: '#ffffff', fs: 10 },
-      { key: 'A3', pos: lerp(V.A, center, 0.66), r: 10, fill: '#16a34a', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'A2', pos: lerp(V.A, center, 0.22), r: 13.5, fill: '#2563eb', stroke: '#dbeafe', text: '#ffffff', fs: 11.5 },
+      { key: 'A1', pos: lerp(V.A, center, 0.38), r: 11.5, fill: '#0284c7', stroke: '#e0f2fe', text: '#ffffff', fs: 10.5 },
+      { key: 'A3', pos: lerp(V.A, center, 0.66), r: 10.5, fill: '#16a34a', stroke: '#dcfce7', text: '#ffffff', fs: 10 },
 
       // Ось B -> E (сверху)
-      { key: 'B2', pos: lerp(V.B, center, 0.21), r: 13, fill: '#1d4ed8', stroke: '#ffffff', text: '#ffffff', fs: 11 },
-      { key: 'B1', pos: lerp(V.B, center, 0.37), r: 11, fill: '#0ea5e9', stroke: '#ffffff', text: '#ffffff', fs: 10 },
-      { key: 'B3', pos: lerp(V.B, center, 0.66), r: 10, fill: '#16a34a', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'B2', pos: lerp(V.B, center, 0.22), r: 13.5, fill: '#2563eb', stroke: '#dbeafe', text: '#ffffff', fs: 11.5 },
+      { key: 'B1', pos: lerp(V.B, center, 0.38), r: 11.5, fill: '#0284c7', stroke: '#e0f2fe', text: '#ffffff', fs: 10.5 },
+      { key: 'B3', pos: lerp(V.B, center, 0.66), r: 10.5, fill: '#16a34a', stroke: '#dcfce7', text: '#ffffff', fs: 10 },
 
       // Ось C -> E (справа)
-      { key: 'C2', pos: lerp(V.C, center, 0.21), r: 13, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'C1', pos: lerp(V.C, center, 0.37), r: 11, fill: '#f97316', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'C2', pos: lerp(V.C, center, 0.22), r: 13.5, ...darkNode, fs: 11.5 },
+      { key: 'C1', pos: lerp(V.C, center, 0.38), r: 11.5, fill: '#ea580c', stroke: '#ffedd5', text: '#ffffff', fs: 10.5 },
 
       // Ось D -> E (снизу)
-      { key: 'D2', pos: lerp(V.D, center, 0.21), r: 13, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'D1', pos: lerp(V.D, center, 0.37), r: 11, fill: '#f97316', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'D2', pos: lerp(V.D, center, 0.22), r: 13.5, ...darkNode, fs: 11.5 },
+      { key: 'D1', pos: lerp(V.D, center, 0.38), r: 11.5, fill: '#ea580c', stroke: '#ffedd5', text: '#ffffff', fs: 10.5 },
 
-      // Диагональные промежуточные точки (родовые линии)
-      { key: 'F2', pos: lerp(V.F, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'F1', pos: lerp(V.F, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
-      { key: 'G2', pos: lerp(V.G, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'G1', pos: lerp(V.G, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
-      { key: 'H2', pos: lerp(V.H, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'H1', pos: lerp(V.H, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
-      { key: 'I2', pos: lerp(V.I, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'I1', pos: lerp(V.I, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      // Диагональные узлы
+      { key: 'F2', pos: lerp(V.F, center, 0.21), r: 12.5, ...darkNode, fs: 11 },
+      { key: 'F1', pos: lerp(V.F, center, 0.38), r: 11, ...darkNode, fs: 10 },
+      { key: 'G2', pos: lerp(V.G, center, 0.21), r: 12.5, ...darkNode, fs: 11 },
+      { key: 'G1', pos: lerp(V.G, center, 0.38), r: 11, ...darkNode, fs: 10 },
+      { key: 'H2', pos: lerp(V.H, center, 0.21), r: 12.5, ...darkNode, fs: 11 },
+      { key: 'H1', pos: lerp(V.H, center, 0.38), r: 11, ...darkNode, fs: 10 },
+      { key: 'I2', pos: lerp(V.I, center, 0.21), r: 12.5, ...darkNode, fs: 11 },
+      { key: 'I1', pos: lerp(V.I, center, 0.38), r: 11, ...darkNode, fs: 10 },
 
       // Центр Матрицы (Зона Комфорта) и внутренние центры P, Q
-      { key: 'E', pos: center, r: 21, fill: '#facc15', stroke: '#eab308', text: '#111827', fs: 19 },
-      { key: 'P', pos: [CX + 35, CY], r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
-      { key: 'Q', pos: [CX + 61, CY], r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 }
+      { key: 'E', pos: center, r: 22, fill: '#facc15', stroke: '#fef08a', text: '#1e1b4b', fs: 19 },
+      { key: 'P', pos: [CX + 36, CY], r: 12, ...darkNode, fs: 11 },
+      { key: 'Q', pos: [CX + 62, CY], r: 10.5, ...darkNode, fs: 10 }
     ];
 
-    // Точки линии отношений и финансов (K, L, M) между D1 и C1
-    const posD1 = lerp(V.D, center, 0.37);
-    const posC1 = lerp(V.C, center, 0.37);
+    const posD1 = lerp(V.D, center, 0.38);
+    const posC1 = lerp(V.C, center, 0.38);
     const posK = lerp(posD1, posC1, 0.5);
     const posL = lerp(posD1, posK, 0.52);
     const posM = lerp(posK, posC1, 0.48);
 
     nodes.push(
-      { key: 'K', pos: posK, r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
-      { key: 'L', pos: posL, r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
-      { key: 'M', pos: posM, r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 }
+      { key: 'K', pos: posK, r: 11.5, ...darkNode, fs: 10.5 },
+      { key: 'L', pos: posL, r: 11, ...darkNode, fs: 10 },
+      { key: 'M', pos: posM, r: 11, ...darkNode, fs: 10 }
     );
 
-    // Периметр (56 геометрических чисел вдоль 8 внешних сторон)
     const octKeys = ['A', 'F', 'B', 'G', 'C', 'H', 'D', 'I', 'A'];
     let perimeterSvg = '';
     for (let i = 0; i < 8; i++) {
       const p1 = V[octKeys[i]], p2 = V[octKeys[i + 1]];
       const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
       const len = Math.hypot(dx, dy);
-      // Внешняя нормаль от центра
       let nx = dy / len, ny = -dx / len;
       const midX = (p1[0] + p2[0]) / 2, midY = (p1[1] + p2[1]) / 2;
       if ((midX + nx * 10 - CX) ** 2 + (midY + ny * 10 - CY) ** 2 < (midX - CX) ** 2 + (midY - CY) ** 2) {
@@ -1008,79 +1022,78 @@
         const t = (j + 1) / 8;
         const px = p1[0] + dx * t;
         const py = p1[1] + dy * t;
-        const tx = px + nx * 13;
-        const ty = py + ny * 13;
-        const dotR = j === 3 ? 2.4 : 1.4;
-        perimeterSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="#4b5563" />`;
-        perimeterSvg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="${j === 3 ? '700' : '600'}" fill="#374151">${edgeVals[j]}</text>`;
+        const tx = px + nx * 14;
+        const ty = py + ny * 14;
+        const dotR = j === 3 ? 2.5 : 1.5;
+        perimeterSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="${j === 3 ? '#f0abfc' : 'rgba(216,180,254,0.6)'}" />`;
+        perimeterSvg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="${j === 3 ? '800' : '600'}" fill="${j === 3 ? '#f5d0fe' : 'rgba(216,180,254,0.8)'}">${edgeVals[j]}</text>`;
       }
     }
 
-    // Координаты концов стрелок родовых линий внутри круга
-    const maleStart = lerp(V.F, center, 0.45);
-    const maleEnd = lerp(V.H, center, 0.45);
-    const femStart = lerp(V.G, center, 0.45);
-    const femEnd = lerp(V.I, center, 0.45);
+    const maleStart = lerp(V.F, center, 0.46);
+    const maleEnd = lerp(V.H, center, 0.46);
+    const femStart = lerp(V.G, center, 0.46);
+    const femEnd = lerp(V.I, center, 0.46);
 
     const svgParts = [
       `<defs>
         <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa" />
         </marker>
-        <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+        <marker id="arrowPink" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#f472b6" />
         </marker>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="2.5" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
       </defs>`,
 
-      // Внешний восьмиугольник (периметр)
-      `<polygon points="${octKeys.slice(0,8).map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#6b7280" stroke-width="1" />`,
+      // Периметр восьмиугольника
+      `<polygon points="${octKeys.slice(0,8).map(k => V[k].join(',')).join(' ')}" fill="none" stroke="rgba(196,154,255,0.28)" stroke-width="1" />`,
 
-      // Родовой квадрат (F-G-H-I)
-      `<polygon points="${['F','G','H','I'].map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#1f2937" stroke-width="1.6" />`,
-
-      // Личный квадрат / ромб (A-B-C-D)
-      `<polygon points="${['A','B','C','D'].map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#1f2937" stroke-width="1.6" />`,
+      // Родовой и личный квадраты
+      `<polygon points="${['F','G','H','I'].map(k => V[k].join(',')).join(' ')}" fill="rgba(147,51,234,0.06)" stroke="rgba(216,180,254,0.62)" stroke-width="1.5" />`,
+      `<polygon points="${['A','B','C','D'].map(k => V[k].join(',')).join(' ')}" fill="rgba(236,72,153,0.05)" stroke="rgba(240,171,252,0.68)" stroke-width="1.5" />`,
 
       // Внутренний круг
-      `<circle cx="${CX}" cy="${CY}" r="117" fill="none" stroke="#4b5563" stroke-width="1.1" />`,
+      `<circle cx="${CX}" cy="${CY}" r="114" fill="rgba(15,5,32,0.45)" stroke="rgba(196,154,255,0.4)" stroke-width="1.2" />`,
 
       // Главные оси
-      `<line x1="${V.A[0]}" y1="${V.A[1]}" x2="${V.C[0]}" y2="${V.C[1]}" stroke="#4b5563" stroke-width="1.1" />`,
-      `<line x1="${V.B[0]}" y1="${V.B[1]}" x2="${V.D[0]}" y2="${V.D[1]}" stroke="#4b5563" stroke-width="1.1" />`,
+      `<line x1="${V.A[0]}" y1="${V.A[1]}" x2="${V.C[0]}" y2="${V.C[1]}" stroke="rgba(196,154,255,0.35)" stroke-width="1.1" />`,
+      `<line x1="${V.B[0]}" y1="${V.B[1]}" x2="${V.D[0]}" y2="${V.D[1]}" stroke="rgba(196,154,255,0.35)" stroke-width="1.1" />`,
 
-      // Полные диагонали родовых линий (тонкие)
-      `<line x1="${V.F[0]}" y1="${V.F[1]}" x2="${V.H[0]}" y2="${V.H[1]}" stroke="#93c5fd" stroke-width="1" />`,
-      `<line x1="${V.G[0]}" y1="${V.G[1]}" x2="${V.I[0]}" y2="${V.I[1]}" stroke="#fca5a5" stroke-width="1" />`,
+      // Тонкие диагонали рода
+      `<line x1="${V.F[0]}" y1="${V.F[1]}" x2="${V.H[0]}" y2="${V.H[1]}" stroke="rgba(96,165,250,0.3)" stroke-width="1" />`,
+      `<line x1="${V.G[0]}" y1="${V.G[1]}" x2="${V.I[0]}" y2="${V.I[1]}" stroke="rgba(244,114,182,0.3)" stroke-width="1" />`,
 
-      // Цветные стрелки мужского и женского рода внутри круга
-      `<line x1="${maleStart[0].toFixed(1)}" y1="${maleStart[1].toFixed(1)}" x2="${maleEnd[0].toFixed(1)}" y2="${maleEnd[1].toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />`,
-      `<line x1="${femStart[0].toFixed(1)}" y1="${femStart[1].toFixed(1)}" x2="${femEnd[0].toFixed(1)}" y2="${femEnd[1].toFixed(1)}" stroke="#ef4444" stroke-width="1.6" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)" />`,
+      // Цветные стрелки рода
+      `<line x1="${maleStart[0].toFixed(1)}" y1="${maleStart[1].toFixed(1)}" x2="${maleEnd[0].toFixed(1)}" y2="${maleEnd[1].toFixed(1)}" stroke="#60a5fa" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />`,
+      `<line x1="${femStart[0].toFixed(1)}" y1="${femStart[1].toFixed(1)}" x2="${femEnd[0].toFixed(1)}" y2="${femEnd[1].toFixed(1)}" stroke="#f472b6" stroke-width="1.6" marker-start="url(#arrowPink)" marker-end="url(#arrowPink)" />`,
 
-      // Подписи линий рода вдоль диагоналей
-      `<text x="202" y="198" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="600" transform="rotate(45 202 198)">линия мужского рода</text>`,
-      `<text x="298" y="198" text-anchor="middle" font-size="8.5" fill="#dc2626" font-weight="600" transform="rotate(-45 298 198)">линия женского рода</text>`,
+      // Подписи линий рода
+      `<text x="200" y="196" text-anchor="middle" font-size="8.5" fill="#93c5fd" font-weight="600" transform="rotate(45 200 196)">мужской род</text>`,
+      `<text x="300" y="196" text-anchor="middle" font-size="8.5" fill="#f9a8d4" font-weight="600" transform="rotate(-45 300 196)">женский род</text>`,
 
-      // Пунктирная линия отношений и финансов (D1 -> C1)
-      `<line x1="${posD1[0].toFixed(1)}" y1="${posD1[1].toFixed(1)}" x2="${posC1[0].toFixed(1)}" y2="${posC1[1].toFixed(1)}" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3" />`,
+      // Пунктирная линия любви и финансов
+      `<line x1="${posD1[0].toFixed(1)}" y1="${posD1[1].toFixed(1)}" x2="${posC1[0].toFixed(1)}" y2="${posC1[1].toFixed(1)}" stroke="rgba(240,171,252,0.55)" stroke-width="1.4" stroke-dasharray="4 3" />`,
 
-      // Подпись «ЗОНА КОМФОРТА» + символы ❤️ и $
-      `<text x="${CX}" y="${CY + 34}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4b5563" letter-spacing="0.4">ЗОНА КОМФОРТА</text>`,
-      `<text x="${(posL[0] - 14).toFixed(1)}" y="${(posL[1] - 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17">❤️</text>`,
-      `<text x="${(posM[0] - 14).toFixed(1)}" y="${(posM[1] - 13).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="900" fill="#22c55e">$</text>`,
+      // Подпись Зона Комфорта + ❤️ и $
+      `<text x="${CX}" y="${CY + 35}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fde047" letter-spacing="0.6">ЗОНА КОМФОРТА</text>`,
+      `<text x="${(posL[0] - 15).toFixed(1)}" y="${(posL[1] - 12).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="16">❤️</text>`,
+      `<text x="${(posM[0] - 15).toFixed(1)}" y="${(posM[1] - 14).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="900" fill="#4ade80">$</text>`,
 
-      // 56 чисел периметра
       perimeterSvg
     ];
 
-    // Отрисовка 32 интерактивных узлов
     for (const n of nodes) {
       const val = p[n.key];
-      const selClass = n.key === selectedNodeKey ? 'm-node selected' : 'm-node';
+      const isSel = n.key === selectedNodeKey;
       svgParts.push(
-        `<g class="${selClass}" data-key="${n.key}" onclick="selectNode('${n.key}')">
-          <circle class="ring-hl" cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${(n.r + 3.5).toFixed(1)}" fill="none" stroke="#9333ea" stroke-width="2.5" opacity="${n.key === selectedNodeKey ? 1 : 0}" />
-          <circle cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${n.r}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${n.fill === '#ffffff' ? 1.8 : 1.5}" />
-          <text x="${n.pos[0].toFixed(1)}" y="${n.pos[1].toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${n.fs}" font-weight="700" fill="${n.text}">${val}</text>
+        `<g class="${isSel ? 'm-node selected' : 'm-node'}" data-key="${n.key}" onclick="selectNode('${n.key}')">
+          <circle class="ring-hl" cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${(n.r + 4).toFixed(1)}" fill="none" stroke="#f0abfc" stroke-width="2.5" filter="url(#glow)" opacity="${isSel ? 1 : 0}" />
+          <circle cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${n.r}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="1.6" />
+          <text x="${n.pos[0].toFixed(1)}" y="${n.pos[1].toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${n.fs}" font-weight="800" fill="${n.text}">${val}</text>
         </g>`
       );
     }
@@ -1180,10 +1193,8 @@
   }
 
   // ── AdsGram Rewarded Video ─────────────────────────────────────────
-  // ПОСЛЕ СОЗДАНИЯ НОВОГО БЛОКА В ADSGRAM: замени DEFAULT_BLOCK_ID на свой новый числовой ID
   const DEFAULT_BLOCK_ID = '61722';
 
-  const params = new URLSearchParams(window.location.search);
   const rawBlockId = (params.get('blockId') || DEFAULT_BLOCK_ID).replace(/^bot-/, '').trim();
   const isDebug = params.get('debug') === 'true';
 
@@ -1262,12 +1273,15 @@
       });
   }
 
-  function openBot() {
+  function openBot(startParam) {
     haptic('light');
+    const url = startParam
+      ? `https://t.me/lilith_taro_bot?start=${encodeURIComponent(startParam)}`
+      : 'https://t.me/lilith_taro_bot';
     if (tg && tg.openTelegramLink) {
-      tg.openTelegramLink('https://t.me/lilith_taro_bot');
+      tg.openTelegramLink(url);
     } else {
-      window.open('https://t.me/lilith_taro_bot', '_blank');
+      window.open(url, '_blank');
     }
   }
 
