@@ -572,9 +572,12 @@
       <button class="btn" id="drawBtn" onclick="onCardButtonClick()" style="margin-top: 12px;">
         🃏 Открыть карту дня
       </button>
+      <button class="btn btn-secondary" id="extraCardBtn" onclick="openBot('extra_card')" style="margin-top: 8px; display: none;">
+        🃏 Дополнительная карта в боте (1 💎)
+      </button>
     </div>
 
-    <button class="btn btn-secondary" onclick="openBot()">
+    <button class="btn btn-secondary" onclick="openBot('three_cards')">
       🔮 Полный расклад на 3 карты в боте
     </button>
   </section>
@@ -618,7 +621,7 @@
       </div>
     </div>
 
-    <button class="btn btn-secondary" onclick="openBot()">
+    <button class="btn btn-secondary" onclick="openBot('matrix')">
       📖 12 глубоких ИИ-разборов Матрицы в боте
     </button>
   </section>
@@ -656,7 +659,7 @@
     </button>
   </section>
 
-  <div class="footer-link">v2.1 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
+  <div class="footer-link">v2.3 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
 </div>
 
 <script>
@@ -845,16 +848,18 @@
     adv.innerHTML = `<div class="daily-tag">✨ Твоя карта дня</div><br>${item.advice}`;
     adv.style.display = 'block';
     cardEl.classList.add('flipped');
-    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта (совпадает с ботом). Новую карту можно вытянуть в боте ✨';
-    document.getElementById('drawBtn').textContent = '🃏 Дополнительная карта в боте (1 💎)';
+    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта (совпадает с ботом). В боте можно получить глубокий ИИ-разбор этой карты или вытянуть новую ✨';
+    document.getElementById('drawBtn').textContent = '✨ Подробный ИИ-разбор этой карты (Бесплатно)';
+    const extraBtn = document.getElementById('extraCardBtn');
+    if (extraBtn) extraBtn.style.display = 'flex';
   }
 
   function onCardButtonClick() {
     if (!dailyOpened) {
       openDailyCardOnly();
     } else {
-      // Переход в бота — там списывается 1 кристалл (или бесплатно по VIP)
-      openBot('new_card');
+      // Переход в бота — сразу открывает глубокий бесплатный ИИ-разбор твоей карты дня
+      openBot('daily_card');
     }
   }
 
@@ -1244,7 +1249,7 @@
   }
 
   // ── AdsGram Rewarded Video ─────────────────────────────────────────
-  const DEFAULT_BLOCK_ID = '61722';
+  const DEFAULT_BLOCK_ID = '63819';
 
   const rawBlockId = (params.get('blockId') || DEFAULT_BLOCK_ID).replace(/^bot-/, '').trim();
   const isDebug = params.get('debug') === 'true';
@@ -1308,11 +1313,6 @@
         status.textContent = '🎉 Готово! +1 кристалл 💎 зачислен на твой баланс в боте!';
         status.className = 'status-msg status-ok';
         btn.textContent = '✅ Кристалл получен!';
-        if (tg) {
-          try {
-            tg.sendData(JSON.stringify({ action: 'ad_watched', rewarded: true }));
-          } catch (e) {}
-        }
       })
       .catch((err) => {
         console.error('AdsGram show error:', err);
