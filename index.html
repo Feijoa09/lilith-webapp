@@ -2,320 +2,1282 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Лилит — Получить кристалл</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Лилит — Таро и Матрица Судьбы</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://sad.adsgram.ai/js/sad.min.js"></script>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --bg1: #1a0836;
+      --bg2: #0c031c;
+      --card: rgba(255, 255, 255, 0.06);
+      --border: rgba(196, 154, 255, 0.24);
+      --accent: #9333ea;
+      --accent2: #ec4899;
+      --text: #faf5ff;
+      --muted: #c4b5fd;
+    }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(ellipse at top, #1a0533 0%, #0d001a 60%, #000 100%);
+      background:
+        radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.26) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(236, 72, 153, 0.16) 0%, transparent 40%),
+        linear-gradient(180deg, var(--bg1) 0%, var(--bg2) 65%, #05000d 100%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: #fff;
-      overflow: hidden;
+      padding: 16px 14px 36px;
+      overflow-x: hidden;
     }
 
-    /* Звёзды на фоне */
     .stars {
       position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
+      inset: 0;
       pointer-events: none;
       z-index: 0;
     }
     .star {
       position: absolute;
-      width: 2px; height: 2px;
+      width: 2px;
+      height: 2px;
       background: #fff;
       border-radius: 50%;
       animation: twinkle var(--d, 3s) infinite alternate;
-      opacity: var(--o, 0.6);
+      opacity: var(--o, 0.5);
     }
     @keyframes twinkle {
-      from { opacity: var(--o, 0.6); transform: scale(1); }
+      from { opacity: var(--o, 0.5); transform: scale(1); }
       to   { opacity: 0.1; transform: scale(0.5); }
     }
 
-    .container {
+    .app {
       position: relative;
       z-index: 1;
+      width: 100%;
+      max-width: 440px;
       display: flex;
       flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
       align-items: center;
-      gap: 24px;
-      padding: 32px 24px;
-      max-width: 360px;
-      width: 100%;
-      text-align: center;
+      justify-content: space-between;
+      padding: 4px 2px;
     }
-
-    /* Аватар Лилит */
-    .avatar {
-      width: 100px; height: 100px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .logo {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #6b21a8, #9333ea, #c026d3);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 48px;
-      box-shadow: 0 0 40px rgba(147, 51, 234, 0.6);
-      animation: pulse 2s infinite;
+      background: linear-gradient(135deg, #6b21a8, #9333ea, #db2777);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      box-shadow: 0 0 24px rgba(168, 85, 247, 0.45);
     }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 40px rgba(147,51,234,0.6); }
-      50%       { box-shadow: 0 0 70px rgba(147,51,234,0.9); }
-    }
-
-    h1 {
-      font-size: 22px;
-      font-weight: 700;
-      background: linear-gradient(90deg, #c084fc, #e879f9, #c084fc);
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      background: linear-gradient(90deg, #f3e8ff, #f9a8d4);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      background-clip: text;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .user-chip {
+      font-size: 12px;
+      color: #e9d5ff;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+      max-width: 130px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .subtitle {
-      font-size: 15px;
-      color: #c4b5fd;
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 4px;
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 6px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(147, 51, 234, 0.42);
+    }
+
+    /* Panels */
+    .panel {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: fadeIn 0.22s ease;
+    }
+    .panel.active { display: flex; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    p.desc {
+      font-size: 14px;
+      color: var(--muted);
       line-height: 1.5;
     }
 
-    /* Кристалл-приз */
+    /* Tarot card */
+    .tarot-stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      margin: 14px 0 12px;
+    }
+    .tarot-card {
+      width: 215px;
+      height: 315px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .tarot-card.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      border: 1.5px solid rgba(216, 180, 254, 0.45);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48);
+    }
+    .card-back {
+      background:
+        radial-gradient(circle at 50% 40%, rgba(168, 85, 247, 0.35), transparent 65%),
+        linear-gradient(160deg, #3b0764 0%, #17042e 100%);
+    }
+    .card-back-frame {
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      border: 1px dashed rgba(233, 213, 255, 0.35);
+      pointer-events: none;
+    }
+    .card-back-ornament {
+      font-size: 56px;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 0 18px rgba(192, 132, 252, 0.75));
+    }
+    .card-back-hint {
+      font-size: 13px;
+      color: #f3e8ff;
+      opacity: 0.92;
+      max-width: 150px;
+      line-height: 1.4;
+    }
+    .card-front {
+      background:
+        radial-gradient(circle at top, rgba(236, 72, 153, 0.22), transparent 55%),
+        linear-gradient(160deg, #2e1065 0%, #140429 100%);
+      transform: rotateY(180deg);
+      justify-content: space-between;
+    }
+    .card-num {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: #f0abfc;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .card-icon {
+      font-size: 62px;
+      margin: 4px 0;
+      filter: drop-shadow(0 0 14px rgba(240, 171, 252, 0.45));
+    }
+    .card-name {
+      font-size: 19px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .card-kw {
+      font-size: 12px;
+      color: #d8b4fe;
+      line-height: 1.4;
+    }
+
+    .advice-box {
+      display: none;
+      margin-top: 8px;
+      padding: 14px 15px;
+      border-radius: 15px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.32);
+      font-size: 14px;
+      line-height: 1.55;
+      color: #f5f3ff;
+    }
+    .daily-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #f0abfc;
+      background: rgba(236, 72, 153, 0.16);
+      border: 1px solid rgba(244, 114, 182, 0.3);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      background: linear-gradient(135deg, #7c3aed, #a855f7, #ec4899);
+      box-shadow: 0 5px 20px rgba(147, 51, 234, 0.38);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      box-shadow: none;
+      color: #f3e8ff;
+    }
+
+    /* Matrix calculator + SVG Diagram */
+    .input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .date-input {
+      flex: 1;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.32);
+      color: #fff;
+      font-size: 16px;
+      outline: none;
+      letter-spacing: 0.5px;
+    }
+    .date-input:focus { border-color: #c084fc; }
+
+    .matrix-result {
+      display: none;
+      margin-top: 12px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Classic white-card Octagram container (crystal clear readability!) */
+    .diagram-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 8px 6px 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(196, 154, 255, 0.4);
+    }
+    .diagram-hint {
+      text-align: center;
+      font-size: 11px;
+      color: #6b21a8;
+      margin-bottom: 2px;
+      font-weight: 600;
+    }
+    #matrixSvg {
+      width: 100%;
+      height: auto;
+      display: block;
+      user-select: none;
+    }
+    .m-node {
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .m-node:hover circle {
+      filter: drop-shadow(0 0 4px rgba(147, 51, 234, 0.65));
+    }
+    .m-node.selected circle.ring-hl {
+      stroke: #9333ea;
+      stroke-width: 3;
+      opacity: 1;
+    }
+
+    /* Selected node inspector */
+    .node-inspector {
+      padding: 13px 14px;
+      border-radius: 15px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.38);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #faf5ff;
+    }
+    .node-inspector .ni-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .node-inspector .ni-role {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #f0abfc;
+    }
+    .node-inspector .ni-arc {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .m-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 11px;
+    }
+    .m-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .m-val { font-size: 14px; font-weight: 700; color: #fff; }
+    .m-sub { font-size: 11px; color: #e9d5ff; opacity: 0.78; margin-top: 2px; }
+
+    /* Chakra table */
+    .chakra-box {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 12px;
+    }
+    .chakra-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f3e8ff;
+      margin-bottom: 8px;
+    }
+    .chakra-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .chakra-table th {
+      text-align: left;
+      color: var(--muted);
+      font-weight: 600;
+      padding: 4px 4px 6px;
+      border-bottom: 1px solid rgba(196, 154, 255, 0.2);
+    }
+    .chakra-table th:not(:first-child),
+    .chakra-table td:not(:first-child) {
+      text-align: center;
+    }
+    .chakra-table td {
+      padding: 5px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      color: #f5f3ff;
+    }
+    .chakra-table tr:last-child td {
+      border-bottom: none;
+      font-weight: 700;
+      color: #f0abfc;
+    }
+    .ch-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+
+    /* Reward tab */
     .reward-badge {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      background: rgba(147,51,234,0.2);
-      border: 1px solid rgba(192,132,252,0.4);
-      border-radius: 16px;
-      padding: 14px 24px;
-      font-size: 18px;
-      font-weight: 600;
-      color: #e9d5ff;
-    }
-    .reward-badge .gem { font-size: 28px; }
-
-    /* Кнопка */
-    #watchBtn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #7c3aed, #9333ea, #a855f7);
-      color: #fff;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      border-radius: 15px;
+      padding: 15px;
       font-size: 17px;
       font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 24px rgba(147,51,234,0.5);
-      transition: transform 0.15s, box-shadow 0.15s;
-      letter-spacing: 0.3px;
+      margin: 14px 0 10px;
     }
-    #watchBtn:active { transform: scale(0.97); }
-    #watchBtn:disabled {
-      background: linear-gradient(135deg, #4c1d95, #5b21b6);
-      cursor: not-allowed;
-      opacity: 0.7;
+    .reward-meta {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
     }
+    .reward-meta span {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .status-msg {
+      margin-top: 8px;
+      font-size: 13px;
+      text-align: center;
+      min-height: 18px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .status-ok { color: #6ee7b7; }
+    .status-err { color: #fca5a5; }
 
-    /* Статусное сообщение */
-    #status {
-      font-size: 14px;
-      color: #a78bfa;
-      min-height: 20px;
-      transition: opacity 0.3s;
+    .note {
+      font-size: 12px;
+      color: rgba(196, 181, 253, 0.78);
+      text-align: center;
+      line-height: 1.45;
+      padding: 0 6px;
     }
-
-    /* Экран успеха */
-    #successScreen {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-      animation: fadeIn 0.5s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .success-icon {
-      font-size: 72px;
-      animation: bounceIn 0.6s cubic-bezier(0.68,-0.55,0.265,1.55);
-    }
-    @keyframes bounceIn {
-      0%   { transform: scale(0); }
-      80%  { transform: scale(1.15); }
-      100% { transform: scale(1); }
-    }
-    .success-title {
-      font-size: 26px;
-      font-weight: 800;
-      background: linear-gradient(90deg, #34d399, #6ee7b7);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .success-text {
-      font-size: 15px;
-      color: #a7f3d0;
-      line-height: 1.6;
-    }
-    .close-btn {
-      width: 100%;
-      padding: 16px;
-      border: none;
-      border-radius: 16px;
-      background: linear-gradient(135deg, #059669, #10b981);
-      color: #fff;
-      font-size: 17px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 24px rgba(16,185,129,0.4);
-    }
-
-    /* Экран ошибки */
-    #errorScreen {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 16px;
-    }
-    .error-text { font-size: 15px; color: #fca5a5; }
-    .retry-btn {
-      padding: 14px 32px;
-      border: none;
-      border-radius: 14px;
-      background: rgba(255,255,255,0.1);
-      color: #fff;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid rgba(255,255,255,0.2);
+    .footer-link {
+      text-align: center;
+      font-size: 12px;
+      color: rgba(196, 181, 253, 0.65);
+      margin-top: 4px;
     }
   </style>
 </head>
 <body>
 
-<!-- Звёздное небо -->
 <div class="stars" id="stars"></div>
 
-<div class="container" id="mainScreen">
-  <div class="avatar">🔮</div>
-  <h1>Получи кристалл от Лилит</h1>
-  <p class="subtitle">Посмотри короткую рекламу от наших партнёров — и я начислю тебе кристалл прямо сейчас ✨</p>
-
-  <div class="reward-badge">
-    <span class="gem">💎</span>
-    <span>+1 кристалл за просмотр</span>
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">🔮</div>
+      <div>
+        <div class="brand-title">Лилит Таро</div>
+        <div class="brand-sub">Карта дня и Матрица Судьбы</div>
+      </div>
+    </div>
+    <div class="user-chip" id="userChip">✨ Гость</div>
   </div>
 
-  <button id="watchBtn" onclick="startAd()">
-    📺 Смотреть рекламу
-  </button>
-  <div id="status"></div>
-</div>
+  <div class="tabs">
+    <button class="tab-btn active" id="tab-card" onclick="switchTab('card')">🃏 Карта</button>
+    <button class="tab-btn" id="tab-matrix" onclick="switchTab('matrix')">🔮 Матрица</button>
+    <button class="tab-btn" id="tab-reward" onclick="switchTab('reward')">💎 Кристалл</button>
+  </div>
 
-<!-- Экран успеха -->
-<div class="container" id="successScreen">
-  <div class="success-icon">🎉</div>
-  <div class="success-title">Кристалл получен!</div>
-  <p class="success-text">
-    Лилит уже всё видит — <strong>+1 кристалл 💎</strong> добавлен на твой баланс.<br><br>
-    Закрой это окно и возвращайся к раскладам ☕️
-  </p>
-  <button class="close-btn" onclick="closeApp()">✨ Закрыть и вернуться</button>
-</div>
+  <!-- 1. Бесплатная Карта Таро -->
+  <section class="panel active" id="panel-card">
+    <div class="box">
+      <h2>Карта дня</h2>
+      <p class="desc">Нажми на карту — получишь бесплатную подсказку и настрой на сегодняшний день ✨</p>
 
-<!-- Экран ошибки -->
-<div class="container" id="errorScreen">
-  <div style="font-size:48px">😕</div>
-  <p class="error-text">Реклама не загрузилась. Попробуй ещё раз или вернись позже.</p>
-  <button class="retry-btn" onclick="retry()">Попробовать снова</button>
-  <button class="close-btn" style="background:rgba(255,255,255,0.1);box-shadow:none;border:1px solid rgba(255,255,255,0.2)" onclick="closeApp()">Закрыть</button>
+      <div class="tarot-stage">
+        <div class="tarot-card" id="tarotCard" onclick="drawTarotCard(false)">
+          <div class="card-face card-back">
+            <div class="card-back-frame"></div>
+            <div class="card-back-ornament">🌙</div>
+            <div class="card-back-hint">Нажми, чтобы открыть свою карту</div>
+          </div>
+          <div class="card-face card-front">
+            <div class="card-num" id="cardNum">АРКАН</div>
+            <div class="card-icon" id="cardIcon">✨</div>
+            <div class="card-name" id="cardName">—</div>
+            <div class="card-kw" id="cardKw">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="advice-box" id="cardAdvice"></div>
+
+      <button class="btn" id="drawBtn" onclick="drawTarotCard(false)" style="margin-top: 12px;">
+        🃏 Открыть карту дня
+      </button>
+    </div>
+
+    <button class="btn btn-secondary" onclick="openBot()">
+      🔮 Полный расклад на 3 карты в боте
+    </button>
+  </section>
+
+  <!-- 2. Бесплатная Интерактивная Матрица Судьбы -->
+  <section class="panel" id="panel-matrix">
+    <div class="box">
+      <h2>Матрица Судьбы</h2>
+      <p class="desc">Введи дату рождения — построится твоя полная схема Матрицы с 32 точками и таблицей чакр.</p>
+
+      <div class="input-row">
+        <input class="date-input" id="birthInput" type="text" inputmode="numeric" placeholder="23.06.1988" maxlength="10" />
+        <button class="btn" style="width:auto;padding:12px 18px;" onclick="calcMatrix()">Построить</button>
+      </div>
+      <div class="status-msg" id="matrixErr"></div>
+
+      <div class="matrix-result" id="matrixResult">
+        <div class="diagram-card">
+          <div class="diagram-hint">Нажми на любой кружок на схеме, чтобы увидеть расшифровку ✨</div>
+          <svg id="matrixSvg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <div class="node-inspector" id="nodeInspector"></div>
+
+        <div class="matrix-grid" id="matrixGrid"></div>
+
+        <div class="chakra-box">
+          <div class="chakra-title">🌈 Карта чакр (символическая таблица)</div>
+          <table class="chakra-table">
+            <thead>
+              <tr>
+                <th>Чакра</th>
+                <th>Физика</th>
+                <th>Энергия</th>
+                <th>Эмоции</th>
+              </tr>
+            </thead>
+            <tbody id="chakraBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-secondary" onclick="openBot()">
+      📖 12 глубоких ИИ-разборов Матрицы в боте
+    </button>
+  </section>
+
+  <!-- 3. Бонусный кристалл за просмотр видео -->
+  <section class="panel" id="panel-reward">
+    <div class="box" style="text-align:center;">
+      <h2>Получить кристалл</h2>
+      <p class="desc">
+        Посмотри короткое видео от партнёров — и <strong>+1 кристалл 💎</strong> автоматически зачислится на твой баланс в боте <strong>@lilith_taro_bot</strong>.
+      </p>
+
+      <div class="reward-badge">
+        <span>💎</span>
+        <span>+1 кристалл за просмотр</span>
+      </div>
+
+      <div class="reward-meta">
+        <span id="adsTodayLabel">📺 Сегодня: 0 из 5</span>
+        <span>⏳ Пауза: 5 мин</span>
+      </div>
+
+      <button class="btn" id="watchBtn" onclick="startAd()">
+        📺 Смотреть видео (+1 💎)
+      </button>
+      <div class="status-msg" id="adStatus"></div>
+    </div>
+
+    <p class="note">
+      Просмотр рекламы полностью добровольный. Карта дня и полный расчёт схемы Матрицы Судьбы доступны бесплатно без просмотра рекламы.
+    </p>
+
+    <button class="btn btn-secondary" onclick="closeApp()">
+      Вернуться в бота
+    </button>
+  </section>
+
+  <div class="footer-link">@lilith_taro_bot · Таро и Матрица Судьбы</div>
 </div>
 
 <script>
-  // ── Инициализация Telegram WebApp ──────────────────────────────────
-  const tg = window.Telegram.WebApp;
-  tg.ready();
-  tg.expand();
-  tg.setHeaderColor('#1a0533');
-  tg.setBackgroundColor('#0d001a');
+  // ── Telegram WebApp Init ───────────────────────────────────────────
+  const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    try {
+      tg.setHeaderColor('#1a0836');
+      tg.setBackgroundColor('#0c031c');
+    } catch (e) {}
+    const u = tg.initDataUnsafe && tg.initDataUnsafe.user;
+    if (u && u.first_name) {
+      document.getElementById('userChip').textContent = '✨ ' + u.first_name;
+    }
+  }
 
-  // ── Звёзды ──────────────────────────────────────────────────────────
+  function haptic(type) {
+    try {
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type || 'light');
+    } catch (e) {}
+  }
+
+  // Звёзды
   const starsEl = document.getElementById('stars');
-  for (let i = 0; i < 80; i++) {
+  for (let i = 0; i < 65; i++) {
     const s = document.createElement('div');
     s.className = 'star';
-    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.3+Math.random()*0.7}`;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${2+Math.random()*4}s;--o:${0.25+Math.random()*0.65}`;
     starsEl.appendChild(s);
   }
 
-  // ── AdsGram ─────────────────────────────────────────────────────────
-  // blockId берётся из параметра URL (?blockId=...) или из значения по умолчанию
-  const params   = new URLSearchParams(window.location.search);
-  const blockId  = params.get('blockId') || 'bot-61719';
-  const AdController = window.Adsgram
-    ? window.Adsgram.init({ blockId: blockId, debug: false, debugBannerType: 'FullscreenMedia' })
-    : null;
+  // Вкладки
+  function switchTab(name) {
+    haptic('light');
+    ['card', 'matrix', 'reward'].forEach((t) => {
+      document.getElementById('tab-' + t).classList.toggle('active', t === name);
+      document.getElementById('panel-' + t).classList.toggle('active', t === name);
+    });
+    if (name === 'matrix' && !matrixRenderedOnce) {
+      calcMatrix(true);
+    }
+  }
 
-  let adStarted = false;
+  // ── 22 Старших Аркана ──────────────────────────────────────────────
+  const MAJOR_ARCANA = [
+    { num: 'I', name: 'Маг', icon: '🪄', kw: 'инициатива, мастерство, смелый шаг', advice: 'Сегодня всё в твоих руках: не жди идеального знака, сделай первый конкретный шаг к своей идее.' },
+    { num: 'II', name: 'Верховная Жрица', icon: '🌙', kw: 'интуиция, тишина, скрытые детали', advice: 'Не торопись с выводами — прислушайся к внутреннему чутью и дай ситуации немного проясниться.' },
+    { num: 'III', name: 'Императрица', icon: '🌿', kw: 'забота, красота, творческий рост', advice: 'Хороший день, чтобы порадовать себя, навести уют и вложить внимание в то, что приносит радость.' },
+    { num: 'IV', name: 'Император', icon: '🏛', kw: 'порядок, опора, чёткие границы', advice: 'Разложи задачи по полочкам и держи свои границы спокойно, но твёрдо — структура сегодня поможет.' },
+    { num: 'V', name: 'Иерофант', icon: '📜', kw: 'мудрость, ценности, проверенный путь', advice: 'Опирайся на свои принципы и не стесняйся спросить совета у человека, чьему опыту доверяешь.' },
+    { num: 'VI', name: 'Влюблённые', icon: '💞', kw: 'выбор сердца, искренность, союз', advice: 'Если стоишь перед выбором, выбирай то, что честно откликается внутри, а не из страха обидеть других.' },
+    { num: 'VII', name: 'Колесница', icon: '🚀', kw: 'движение, фокус, уверенный прорыв', advice: 'Соберись и двигайся к одной главной цели — сегодня энергия помогает тем, кто держит курс.' },
+    { num: 'VIII', name: 'Справедливость', icon: '⚖️', kw: 'честность, баланс, ясные договорённости', advice: 'Лучшая тактика на день — прозрачность. Чётко проговори условия и взвесь факты без лишних эмоций.' },
+    { num: 'IX', name: 'Отшельник', icon: '🕯', kw: 'пауза, глубина, восстановление сил', advice: 'Позволь себе немного тишины и личного пространства — ответы придут, когда уляжется дневная суета.' },
+    { num: 'X', name: 'Колесо Фортуны', icon: '🎡', kw: 'поворот, шанс, гибкость', advice: 'Не держись жёстко за один сценарий — случайная встреча или новость может открыть удобный путь.' },
+    { num: 'XI', name: 'Сила', icon: '🔥', kw: 'выдержка, мягкая мощь, уверенность', advice: 'Спокойная уверенность сегодня сильнее давления. У тебя достаточно ресурса, чтобы пройти сложный момент.' },
+    { num: 'XII', name: 'Повешенный', icon: '🦋', kw: 'новый взгляд, пауза, переосмысление', advice: 'Если что-то застряло, не дави — посмотри на задачу под другим углом, и решение станет очевидным.' },
+    { num: 'XIII', name: 'Смерть', icon: '🌅', kw: 'обновление, завершение этапа, лёгкость', advice: 'Отпусти то, что давно потеряло смысл: освободив место, ты быстро почувствуешь свежий прилив сил.' },
+    { num: 'XIV', name: 'Умеренность', icon: '🕊', kw: 'гармония, спокойный ритм, баланс', advice: 'Не бросайся в крайности — размеренный темп и бережное отношение к себе дадут лучший результат.' },
+    { num: 'XV', name: 'Дьявол', icon: '⛓', kw: 'соблазны, честность с собой, проверка границ', advice: 'Заметь, где ты соглашаешься на лишнее ради одобрения или быстрого импульса, и выбери осознанность.' },
+    { num: 'XVI', name: 'Башня', icon: '⚡️', kw: 'ясность, честный разговор, перезагрузка', advice: 'Если иллюзия рушится — это к лучшему: правда освобождает от лишних ожиданий и экономит время.' },
+    { num: 'XVII', name: 'Звезда', icon: '✨', kw: 'вдохновение, надежда, светлый ориентир', advice: 'Даже маленький шаг к своей мечте сегодня имеет смысл — доверяй своему направлению.' },
+    { num: 'XVIII', name: 'Луна', icon: '🌌', kw: 'сны, переживания, проверка фактов', advice: 'Не накручивай себя догадками: отличи реальные факты от тревожных мыслей и не спеши с резкими шагами.' },
+    { num: 'XIX', name: 'Солнце', icon: '☀️', kw: 'ясность, тепло, радость, открытость', advice: 'Открыто проявляй себя и делись хорошим настроением — день благоволит искреннему общению.' },
+    { num: 'XX', name: 'Суд', icon: '🔔', kw: 'решение, обновление, важный вывод', advice: 'Подведи честный итог прошлой ситуации и позволь себе двигаться дальше без старого чувства вины.' },
+    { num: 'XXI', name: 'Мир', icon: '🌍', kw: 'завершение, целостность, новый горизонт', advice: 'Отметь то, что уже удалось завершить, и позволь себе посмотреть на свои планы шире.' },
+    { num: 'XXII', name: 'Шут', icon: '🎈', kw: 'лёгкость, эксперимент, свежий старт', advice: 'Попробуй нестандартный подход без страха ошибиться — лёгкость сегодня открывает неожиданные двери.' }
+  ];
 
-  function startAd() {
-    if (adStarted) return;
-    adStarted = true;
+  const NODE_ROLES = {
+    A: 'Визитная карточка · День рождения (Сахасрара)',
+    B: 'Таланты и вдохновение · Месяц рождения (Сахасрара)',
+    C: 'Материальная сфера · Год рождения (Муладхара)',
+    D: 'Основание кармического хвоста (Муладхара)',
+    E: 'Зона Комфорта · Центр Матрицы (Манипура)',
+    P: 'Внутренний центр родовых программ',
+    Q: 'Точка синтеза личного и родового ресурса',
+    F: 'Линия мужского рода · Верх',
+    G: 'Линия женского рода · Верх',
+    H: 'Линия мужского рода · Низ',
+    I: 'Линия женского рода · Низ',
+    A1: 'Детско-родительская линия · Вишудха',
+    A2: 'Личные качества · Аджна',
+    A3: 'Сердечный отклик · Анахата',
+    B1: 'Проявление талантов · Вишудха',
+    B2: 'Образное мышление · Аджна',
+    B3: 'Сердечная гармония · Анахата',
+    C1: 'Вход в денежный канал · Свадхистана',
+    C2: 'Материальные навыки и привычки',
+    D1: 'Вход в канал отношений и кармического хвоста · Свадхистана',
+    D2: 'Сюжет кармического хвоста',
+    K: 'Ключевая точка стыка отношений и денег',
+    L: 'Канал отношений и любви ❤️',
+    M: 'Финансовый канал и реализация 💲',
+    F1: 'Мужская линия · внутренний урок',
+    F2: 'Мужская линия · переданный опыт',
+    G1: 'Женская линия · внутренний урок',
+    G2: 'Женская линия · переданный опыт',
+    H1: 'Материальная ветвь мужского рода',
+    H2: 'Опора мужского рода',
+    I1: 'Материальная ветвь женского рода',
+    I2: 'Опора женского рода'
+  };
 
-    const btn    = document.getElementById('watchBtn');
-    const status = document.getElementById('status');
-    btn.disabled = true;
-    btn.textContent = '⏳ Загружаем рекламу...';
-    status.textContent = 'Пожалуйста, подожди немного...';
+  function todayKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
 
-    if (!AdController) {
-      status.textContent = 'SDK не загружен. Попробуй позже.';
-      showError();
+  let drawn = false;
+  function drawTarotCard(isInitialRestore) {
+    const cardEl = document.getElementById('tarotCard');
+    const storageKey = 'lilith_daily_card_' + todayKey();
+    let idx;
+    let isDaily = false;
+
+    if (!drawn) {
+      const savedIdx = localStorage.getItem(storageKey);
+      if (savedIdx !== null && MAJOR_ARCANA[Number(savedIdx)]) {
+        idx = Number(savedIdx);
+        isDaily = true;
+      } else {
+        idx = Math.floor(Math.random() * MAJOR_ARCANA.length);
+        localStorage.setItem(storageKey, String(idx));
+        isDaily = true;
+      }
+    } else {
+      idx = Math.floor(Math.random() * MAJOR_ARCANA.length);
+    }
+
+    if (!isInitialRestore) haptic('medium');
+    const item = MAJOR_ARCANA[idx];
+
+    if (drawn) {
+      cardEl.classList.remove('flipped');
+      setTimeout(() => applyCard(item, cardEl, false), 260);
+    } else {
+      applyCard(item, cardEl, isDaily);
+      drawn = true;
+    }
+  }
+
+  function applyCard(item, cardEl, isDaily) {
+    document.getElementById('cardNum').textContent = 'АРКАН ' + item.num;
+    document.getElementById('cardIcon').textContent = item.icon;
+    document.getElementById('cardName').textContent = item.name;
+    document.getElementById('cardKw').textContent = item.kw;
+    const adv = document.getElementById('cardAdvice');
+    const badge = isDaily ? '<div class="daily-tag">✨ Карта дня</div><br>' : '<div class="daily-tag">🃏 Дополнительная карта</div><br>';
+    adv.innerHTML = badge + item.advice;
+    adv.style.display = 'block';
+    cardEl.classList.add('flipped');
+    document.getElementById('drawBtn').textContent = '🔄 Вытянуть дополнительную карту';
+  }
+
+  // Авто-подстановка точек при вводе даты рождения
+  const birthInput = document.getElementById('birthInput');
+  birthInput.addEventListener('input', () => {
+    const digits = birthInput.value.replace(/\D/g, '').slice(0, 8);
+    let formatted = digits;
+    if (digits.length > 4) {
+      formatted = `${digits.slice(0, 2)}.${digits.slice(2, 4)}.${digits.slice(4)}`;
+    } else if (digits.length > 2) {
+      formatted = `${digits.slice(0, 2)}.${digits.slice(2)}`;
+    }
+    birthInput.value = formatted;
+  });
+
+  const savedBirth = localStorage.getItem('lilith_birth_date');
+  birthInput.value = savedBirth || '23.06.1988';
+
+  // ── Канонический калькулятор Матрицы Судьбы (совпадает с lilith_matrix.py) ──
+  function digitsSum(n) {
+    return String(n).split('').reduce((a, b) => a + Number(b), 0);
+  }
+  function reduce22(n) {
+    while (n > 22) n = digitsSum(n);
+    return n < 1 ? 22 : n;
+  }
+
+  function computeFullMatrix(day, month, year) {
+    const p = {};
+    p.A = reduce22(day);
+    p.B = reduce22(month);
+    p.C = reduce22(digitsSum(year));
+    p.D = reduce22(p.A + p.B + p.C);
+    p.E = reduce22(p.A + p.B + p.C + p.D);
+
+    p.F = reduce22(p.A + p.B);
+    p.G = reduce22(p.B + p.C);
+    p.H = reduce22(p.C + p.D);
+    p.I = reduce22(p.D + p.A);
+
+    p.P = reduce22(p.F + p.G + p.H + p.I);
+    p.Q = reduce22(p.E + p.P);
+
+    for (const k of ['A', 'B', 'C', 'D']) {
+      p[k + '1'] = reduce22(p[k] + p.E);
+      p[k + '2'] = reduce22(p[k] + p[k + '1']);
+    }
+    for (const k of ['A', 'B']) {
+      p[k + '3'] = reduce22(p[k + '1'] + p.E);
+    }
+    for (const k of ['F', 'G', 'H', 'I']) {
+      p[k + '1'] = reduce22(p[k] + p.P);
+      p[k + '2'] = reduce22(p[k] + p[k + '1']);
+    }
+
+    p.K = reduce22(p.C1 + p.D1);
+    p.L = reduce22(p.D1 + p.K);
+    p.M = reduce22(p.C1 + p.K);
+
+    // Периметр: 8 рёбер по 7 промежуточных точек (3 уровня рекурсии)
+    const order = ['A', 'F', 'B', 'G', 'C', 'H', 'D', 'I', 'A'];
+    const edges = [];
+    for (let i = 0; i < 8; i++) {
+      const a = p[order[i]], b = p[order[i + 1]];
+      const m4 = reduce22(a + b);
+      const m2 = reduce22(a + m4), m6 = reduce22(m4 + b);
+      const m1 = reduce22(a + m2), m3 = reduce22(m2 + m4);
+      const m5 = reduce22(m4 + m6), m7 = reduce22(m6 + b);
+      edges.push([m1, m2, m3, m4, m5, m6, m7]);
+    }
+
+    const sky = reduce22(p.B + p.D);
+    const earth = reduce22(p.A + p.C);
+    const personal = reduce22(sky + earth);
+    const male = reduce22(p.F + p.H);
+    const female = reduce22(p.G + p.I);
+    const social = reduce22(male + female);
+    const spiritual = reduce22(personal + social);
+
+    const chakras = [
+      { name: 'Сахасрара', color: '#9333ea', x: p.A, y: p.B },
+      { name: 'Аджна',     color: '#2563eb', x: p.A2, y: p.B2 },
+      { name: 'Вишудха',   color: '#0ea5e9', x: p.A1, y: p.B1 },
+      { name: 'Анахата',   color: '#22c55e', x: p.A3, y: p.B3 },
+      { name: 'Манипура',  color: '#eab308', x: p.E, y: p.E },
+      { name: 'Свадхистана', color: '#f97316', x: p.C1, y: p.D1 },
+      { name: 'Муладхара', color: '#ef4444', x: p.C, y: p.D }
+    ].map((c) => ({ ...c, emo: reduce22(c.x + c.y) }));
+
+    const chakraTotals = {
+      x: reduce22(chakras.reduce((s, c) => s + c.x, 0)),
+      y: reduce22(chakras.reduce((s, c) => s + c.y, 0)),
+      emo: reduce22(chakras.reduce((s, c) => s + c.emo, 0))
+    };
+
+    return {
+      p,
+      edges,
+      purposes: { sky, earth, personal, male, female, social, spiritual },
+      chakras,
+      chakraTotals
+    };
+  }
+
+  let currentMatrix = null;
+  let selectedNodeKey = 'E';
+  let matrixRenderedOnce = false;
+
+  function renderMatrixSVG(data) {
+    const p = data.p;
+    const CX = 250, CY = 250;
+    const R = 186;
+    const D = R * Math.SQRT1_2; // ~131.5
+
+    // Координаты 8 вершин
+    const V = {
+      A: [CX - R, CY],
+      B: [CX, CY - R],
+      C: [CX + R, CY],
+      D: [CX, CY + R],
+      F: [CX - D, CY - D],
+      G: [CX + D, CY - D],
+      H: [CX + D, CY + D],
+      I: [CX - D, CY + D]
+    };
+
+    const lerp = (pt1, pt2, t) => [pt1[0] + (pt2[0] - pt1[0]) * t, pt1[1] + (pt2[1] - pt1[1]) * t];
+    const center = [CX, CY];
+
+    // Все 32 узла с точными позициями, цветами чакр и радиусами как на классической схеме
+    const nodes = [
+      // Внешние углы (главный крест)
+      { key: 'A', pos: V.A, r: 21, fill: '#9333ea', stroke: '#ffffff', text: '#ffffff', fs: 18 },
+      { key: 'B', pos: V.B, r: 21, fill: '#9333ea', stroke: '#ffffff', text: '#ffffff', fs: 18 },
+      { key: 'C', pos: V.C, r: 21, fill: '#dc2626', stroke: '#ffffff', text: '#ffffff', fs: 18 },
+      { key: 'D', pos: V.D, r: 21, fill: '#dc2626', stroke: '#ffffff', text: '#ffffff', fs: 18 },
+
+      // Внешние углы (родовой квадрат)
+      { key: 'F', pos: V.F, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
+      { key: 'G', pos: V.G, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
+      { key: 'H', pos: V.H, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
+      { key: 'I', pos: V.I, r: 19, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 16 },
+
+      // Ось A -> E (слева)
+      { key: 'A2', pos: lerp(V.A, center, 0.21), r: 13, fill: '#1d4ed8', stroke: '#ffffff', text: '#ffffff', fs: 11 },
+      { key: 'A1', pos: lerp(V.A, center, 0.37), r: 11, fill: '#0ea5e9', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'A3', pos: lerp(V.A, center, 0.66), r: 10, fill: '#16a34a', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+
+      // Ось B -> E (сверху)
+      { key: 'B2', pos: lerp(V.B, center, 0.21), r: 13, fill: '#1d4ed8', stroke: '#ffffff', text: '#ffffff', fs: 11 },
+      { key: 'B1', pos: lerp(V.B, center, 0.37), r: 11, fill: '#0ea5e9', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+      { key: 'B3', pos: lerp(V.B, center, 0.66), r: 10, fill: '#16a34a', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+
+      // Ось C -> E (справа)
+      { key: 'C2', pos: lerp(V.C, center, 0.21), r: 13, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'C1', pos: lerp(V.C, center, 0.37), r: 11, fill: '#f97316', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+
+      // Ось D -> E (снизу)
+      { key: 'D2', pos: lerp(V.D, center, 0.21), r: 13, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'D1', pos: lerp(V.D, center, 0.37), r: 11, fill: '#f97316', stroke: '#ffffff', text: '#ffffff', fs: 10 },
+
+      // Диагональные промежуточные точки (родовые линии)
+      { key: 'F2', pos: lerp(V.F, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'F1', pos: lerp(V.F, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      { key: 'G2', pos: lerp(V.G, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'G1', pos: lerp(V.G, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      { key: 'H2', pos: lerp(V.H, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'H1', pos: lerp(V.H, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      { key: 'I2', pos: lerp(V.I, center, 0.20), r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'I1', pos: lerp(V.I, center, 0.37), r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+
+      // Центр Матрицы (Зона Комфорта) и внутренние центры P, Q
+      { key: 'E', pos: center, r: 21, fill: '#facc15', stroke: '#eab308', text: '#111827', fs: 19 },
+      { key: 'P', pos: [CX + 35, CY], r: 12, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 11 },
+      { key: 'Q', pos: [CX + 61, CY], r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 }
+    ];
+
+    // Точки линии отношений и финансов (K, L, M) между D1 и C1
+    const posD1 = lerp(V.D, center, 0.37);
+    const posC1 = lerp(V.C, center, 0.37);
+    const posK = lerp(posD1, posC1, 0.5);
+    const posL = lerp(posD1, posK, 0.52);
+    const posM = lerp(posK, posC1, 0.48);
+
+    nodes.push(
+      { key: 'K', pos: posK, r: 11, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      { key: 'L', pos: posL, r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 },
+      { key: 'M', pos: posM, r: 10.5, fill: '#ffffff', stroke: '#1e1b4b', text: '#111827', fs: 10 }
+    );
+
+    // Периметр (56 геометрических чисел вдоль 8 внешних сторон)
+    const octKeys = ['A', 'F', 'B', 'G', 'C', 'H', 'D', 'I', 'A'];
+    let perimeterSvg = '';
+    for (let i = 0; i < 8; i++) {
+      const p1 = V[octKeys[i]], p2 = V[octKeys[i + 1]];
+      const dx = p2[0] - p1[0], dy = p2[1] - p1[1];
+      const len = Math.hypot(dx, dy);
+      // Внешняя нормаль от центра
+      let nx = dy / len, ny = -dx / len;
+      const midX = (p1[0] + p2[0]) / 2, midY = (p1[1] + p2[1]) / 2;
+      if ((midX + nx * 10 - CX) ** 2 + (midY + ny * 10 - CY) ** 2 < (midX - CX) ** 2 + (midY - CY) ** 2) {
+        nx = -nx; ny = -ny;
+      }
+      const edgeVals = data.edges[i];
+      for (let j = 0; j < 7; j++) {
+        const t = (j + 1) / 8;
+        const px = p1[0] + dx * t;
+        const py = p1[1] + dy * t;
+        const tx = px + nx * 13;
+        const ty = py + ny * 13;
+        const dotR = j === 3 ? 2.4 : 1.4;
+        perimeterSvg += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${dotR}" fill="#4b5563" />`;
+        perimeterSvg += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="9.5" font-weight="${j === 3 ? '700' : '600'}" fill="#374151">${edgeVals[j]}</text>`;
+      }
+    }
+
+    // Координаты концов стрелок родовых линий внутри круга
+    const maleStart = lerp(V.F, center, 0.45);
+    const maleEnd = lerp(V.H, center, 0.45);
+    const femStart = lerp(V.G, center, 0.45);
+    const femEnd = lerp(V.I, center, 0.45);
+
+    const svgParts = [
+      `<defs>
+        <marker id="arrowBlue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
+        </marker>
+        <marker id="arrowRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+        </marker>
+      </defs>`,
+
+      // Внешний восьмиугольник (периметр)
+      `<polygon points="${octKeys.slice(0,8).map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#6b7280" stroke-width="1" />`,
+
+      // Родовой квадрат (F-G-H-I)
+      `<polygon points="${['F','G','H','I'].map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#1f2937" stroke-width="1.6" />`,
+
+      // Личный квадрат / ромб (A-B-C-D)
+      `<polygon points="${['A','B','C','D'].map(k => V[k].join(',')).join(' ')}" fill="none" stroke="#1f2937" stroke-width="1.6" />`,
+
+      // Внутренний круг
+      `<circle cx="${CX}" cy="${CY}" r="117" fill="none" stroke="#4b5563" stroke-width="1.1" />`,
+
+      // Главные оси
+      `<line x1="${V.A[0]}" y1="${V.A[1]}" x2="${V.C[0]}" y2="${V.C[1]}" stroke="#4b5563" stroke-width="1.1" />`,
+      `<line x1="${V.B[0]}" y1="${V.B[1]}" x2="${V.D[0]}" y2="${V.D[1]}" stroke="#4b5563" stroke-width="1.1" />`,
+
+      // Полные диагонали родовых линий (тонкие)
+      `<line x1="${V.F[0]}" y1="${V.F[1]}" x2="${V.H[0]}" y2="${V.H[1]}" stroke="#93c5fd" stroke-width="1" />`,
+      `<line x1="${V.G[0]}" y1="${V.G[1]}" x2="${V.I[0]}" y2="${V.I[1]}" stroke="#fca5a5" stroke-width="1" />`,
+
+      // Цветные стрелки мужского и женского рода внутри круга
+      `<line x1="${maleStart[0].toFixed(1)}" y1="${maleStart[1].toFixed(1)}" x2="${maleEnd[0].toFixed(1)}" y2="${maleEnd[1].toFixed(1)}" stroke="#3b82f6" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)" />`,
+      `<line x1="${femStart[0].toFixed(1)}" y1="${femStart[1].toFixed(1)}" x2="${femEnd[0].toFixed(1)}" y2="${femEnd[1].toFixed(1)}" stroke="#ef4444" stroke-width="1.6" marker-start="url(#arrowRed)" marker-end="url(#arrowRed)" />`,
+
+      // Подписи линий рода вдоль диагоналей
+      `<text x="202" y="198" text-anchor="middle" font-size="8.5" fill="#1d4ed8" font-weight="600" transform="rotate(45 202 198)">линия мужского рода</text>`,
+      `<text x="298" y="198" text-anchor="middle" font-size="8.5" fill="#dc2626" font-weight="600" transform="rotate(-45 298 198)">линия женского рода</text>`,
+
+      // Пунктирная линия отношений и финансов (D1 -> C1)
+      `<line x1="${posD1[0].toFixed(1)}" y1="${posD1[1].toFixed(1)}" x2="${posC1[0].toFixed(1)}" y2="${posC1[1].toFixed(1)}" stroke="#9ca3af" stroke-width="1.3" stroke-dasharray="4 3" />`,
+
+      // Подпись «ЗОНА КОМФОРТА» + символы ❤️ и $
+      `<text x="${CX}" y="${CY + 34}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#4b5563" letter-spacing="0.4">ЗОНА КОМФОРТА</text>`,
+      `<text x="${(posL[0] - 14).toFixed(1)}" y="${(posL[1] - 11).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="17">❤️</text>`,
+      `<text x="${(posM[0] - 14).toFixed(1)}" y="${(posM[1] - 13).toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="20" font-weight="900" fill="#22c55e">$</text>`,
+
+      // 56 чисел периметра
+      perimeterSvg
+    ];
+
+    // Отрисовка 32 интерактивных узлов
+    for (const n of nodes) {
+      const val = p[n.key];
+      const selClass = n.key === selectedNodeKey ? 'm-node selected' : 'm-node';
+      svgParts.push(
+        `<g class="${selClass}" data-key="${n.key}" onclick="selectNode('${n.key}')">
+          <circle class="ring-hl" cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${(n.r + 3.5).toFixed(1)}" fill="none" stroke="#9333ea" stroke-width="2.5" opacity="${n.key === selectedNodeKey ? 1 : 0}" />
+          <circle cx="${n.pos[0].toFixed(1)}" cy="${n.pos[1].toFixed(1)}" r="${n.r}" fill="${n.fill}" stroke="${n.stroke}" stroke-width="${n.fill === '#ffffff' ? 1.8 : 1.5}" />
+          <text x="${n.pos[0].toFixed(1)}" y="${n.pos[1].toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="${n.fs}" font-weight="700" fill="${n.text}">${val}</text>
+        </g>`
+      );
+    }
+
+    document.getElementById('matrixSvg').innerHTML = svgParts.join('');
+  }
+
+  function selectNode(key) {
+    if (!currentMatrix) return;
+    haptic('light');
+    selectedNodeKey = key;
+
+    document.querySelectorAll('#matrixSvg .m-node').forEach((el) => {
+      const isSel = el.getAttribute('data-key') === key;
+      el.classList.toggle('selected', isSel);
+      const ring = el.querySelector('.ring-hl');
+      if (ring) ring.setAttribute('opacity', isSel ? '1' : '0');
+    });
+
+    const num = currentMatrix.p[key];
+    const arc = MAJOR_ARCANA[num - 1];
+    const role = NODE_ROLES[key] || ('Точка ' + key);
+    document.getElementById('nodeInspector').innerHTML = `
+      <div class="ni-head">
+        <span class="ni-role">${role}</span>
+        <span>${arc ? arc.icon : '✨'}</span>
+      </div>
+      <div class="ni-arc">${num} — ${arc ? arc.name : ''}</div>
+      <div>${arc ? arc.advice : ''}</div>
+    `;
+  }
+
+  function calcMatrix(silent) {
+    if (!silent) haptic('light');
+    const raw = birthInput.value.trim();
+    const errEl = document.getElementById('matrixErr');
+    const resEl = document.getElementById('matrixResult');
+    errEl.textContent = '';
+    errEl.className = 'status-msg';
+
+    const m = raw.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+    if (!m) {
+      errEl.textContent = 'Укажи дату в формате ДД.ММ.ГГГГ (например, 23.06.1988)';
+      errEl.classList.add('status-err');
+      resEl.style.display = 'none';
+      return;
+    }
+    const day = Number(m[1]), month = Number(m[2]), year = Number(m[3]);
+    const dt = new Date(year, month - 1, day);
+    if (dt.getFullYear() !== year || dt.getMonth() !== month - 1 || dt.getDate() !== day || year < 1920 || dt > new Date()) {
+      errEl.textContent = 'Проверь корректность даты рождения.';
+      errEl.classList.add('status-err');
+      resEl.style.display = 'none';
       return;
     }
 
+    localStorage.setItem('lilith_birth_date', `${String(day).padStart(2,'0')}.${String(month).padStart(2,'0')}.${year}`);
+    currentMatrix = computeFullMatrix(day, month, year);
+    matrixRenderedOnce = true;
+    selectedNodeKey = 'E';
+
+    renderMatrixSVG(currentMatrix);
+    selectNode('E');
+
+    const p = currentMatrix.p;
+    const pur = currentMatrix.purposes;
+    const items = [
+      { label: '🧠 Личные качества', val: `${p.A} · ${p.B} · ${p.E}`, sub: 'характер и опора' },
+      { label: '🎨 Таланты', val: `${p.B} · ${p.B2} · ${p.B1}`, sub: 'творческий ресурс' },
+      { label: '❤️ Отношения', val: `${p.D1} · ${p.L} · ${p.K}`, sub: 'любовь и союз' },
+      { label: '💰 Деньги', val: `${p.K} · ${p.M} · ${p.C1}`, sub: 'реализация и доход' },
+      { label: '⚓️ Кармический хвост', val: `${p.D1} · ${p.D2} · ${p.D}`, sub: 'главный урок' },
+      { label: '🌟 Предназначения', val: `${pur.personal} · ${pur.social} · ${pur.spiritual}`, sub: 'личное · соц. · дух.' }
+    ];
+    document.getElementById('matrixGrid').innerHTML = items
+      .map((it) => `<div class="m-pill"><div class="m-label">${it.label}</div><div class="m-val">${it.val}</div><div class="m-sub">${it.sub}</div></div>`)
+      .join('');
+
+    const chRows = currentMatrix.chakras.map((c) => `
+      <tr>
+        <td><span class="ch-dot" style="background:${c.color}"></span>${c.name}</td>
+        <td>${c.x}</td>
+        <td>${c.y}</td>
+        <td>${c.emo}</td>
+      </tr>
+    `).join('') + `
+      <tr>
+        <td>Итого</td>
+        <td>${currentMatrix.chakraTotals.x}</td>
+        <td>${currentMatrix.chakraTotals.y}</td>
+        <td>${currentMatrix.chakraTotals.emo}</td>
+      </tr>
+    `;
+    document.getElementById('chakraBody').innerHTML = chRows;
+
+    resEl.style.display = 'flex';
+  }
+
+  // ── AdsGram Rewarded Video ─────────────────────────────────────────
+  // ПОСЛЕ СОЗДАНИЯ НОВОГО БЛОКА В ADSGRAM: замени DEFAULT_BLOCK_ID на свой новый числовой ID
+  const DEFAULT_BLOCK_ID = '61722';
+
+  const params = new URLSearchParams(window.location.search);
+  const rawBlockId = (params.get('blockId') || DEFAULT_BLOCK_ID).replace(/^bot-/, '').trim();
+  const isDebug = params.get('debug') === 'true';
+
+  if (params.get('blockId') || params.get('tab') === 'reward') {
+    switchTab('reward');
+  } else if (params.get('tab') === 'matrix') {
+    switchTab('matrix');
+  }
+
+  function getAdsCountToday() {
+    const key = 'lilith_ads_' + todayKey();
+    return Number(localStorage.getItem(key) || '0');
+  }
+  function incAdsCountToday() {
+    const key = 'lilith_ads_' + todayKey();
+    const next = Math.min(5, getAdsCountToday() + 1);
+    localStorage.setItem(key, String(next));
+    renderAdsCounter();
+  }
+  function renderAdsCounter() {
+    document.getElementById('adsTodayLabel').textContent = `📺 Сегодня: ${getAdsCountToday()} из 5`;
+  }
+  renderAdsCounter();
+
+  let AdController = null;
+  if (window.Adsgram && /^\d+$/.test(rawBlockId)) {
+    try {
+      AdController = window.Adsgram.init({
+        blockId: rawBlockId,
+        debug: isDebug,
+        debugBannerType: 'FullscreenMedia'
+      });
+    } catch (e) {
+      console.error('AdsGram init error:', e);
+    }
+  }
+
+  let adStarted = false;
+  function startAd() {
+    if (adStarted) return;
+    haptic('medium');
+    const btn = document.getElementById('watchBtn');
+    const status = document.getElementById('adStatus');
+
+    if (!AdController) {
+      status.textContent = 'Рекламный блок сейчас на подключении. Попробуй чуть позже ✨';
+      status.className = 'status-msg status-err';
+      return;
+    }
+
+    adStarted = true;
+    btn.disabled = true;
+    btn.textContent = '⏳ Загружаем видео...';
+    status.textContent = 'Пожалуйста, досмотри ролик до конца ✨';
+    status.className = 'status-msg';
+
     AdController.show()
       .then(() => {
-        // Пользователь досмотрел — отправляем данные боту
-        showSuccess();
-        tg.sendData(JSON.stringify({ action: 'ad_watched', rewarded: true }));
+        incAdsCountToday();
+        status.textContent = '🎉 Готово! +1 кристалл 💎 зачислен на твой баланс в боте!';
+        status.className = 'status-msg status-ok';
+        btn.textContent = '✅ Кристалл получен!';
+        if (tg) {
+          try {
+            tg.sendData(JSON.stringify({ action: 'ad_watched', rewarded: true }));
+          } catch (e) {}
+        }
       })
       .catch((err) => {
-        console.error('AdsGram error:', err);
-        showError();
+        console.error('AdsGram show error:', err);
         adStarted = false;
         btn.disabled = false;
-        btn.textContent = '📺 Смотреть рекламу';
+        btn.textContent = '📺 Смотреть видео (+1 💎)';
+        status.textContent = 'Реклама сейчас не загрузилась или просмотр был прерван. Попробуй снова.';
+        status.className = 'status-msg status-err';
       });
   }
 
-  function showSuccess() {
-    document.getElementById('mainScreen').style.display  = 'none';
-    document.getElementById('errorScreen').style.display = 'none';
-    const sc = document.getElementById('successScreen');
-    sc.style.display = 'flex';
-  }
-
-  function showError() {
-    document.getElementById('mainScreen').style.display = 'none';
-    const ec = document.getElementById('errorScreen');
-    ec.style.display = 'flex';
-  }
-
-  function retry() {
-    document.getElementById('errorScreen').style.display = 'none';
-    document.getElementById('mainScreen').style.display  = 'flex';
-    document.getElementById('status').textContent = '';
+  function openBot() {
+    haptic('light');
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink('https://t.me/lilith_taro_bot');
+    } else {
+      window.open('https://t.me/lilith_taro_bot', '_blank');
+    }
   }
 
   function closeApp() {
-    tg.close();
+    haptic('light');
+    if (tg) {
+      tg.close();
+    } else {
+      window.open('https://t.me/lilith_taro_bot', '_blank');
+    }
   }
 </script>
 </body>
