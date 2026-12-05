@@ -656,7 +656,7 @@
     </button>
   </section>
 
-  <div class="footer-link">@lilith_taro_bot · Таро и Матрица Судьбы</div>
+  <div class="footer-link">v2.1 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
 </div>
 
 <script>
@@ -763,24 +763,74 @@
     I2: 'Опора женского рода'
   };
 
-  function todayKey() {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const params = new URLSearchParams(window.location.search);
+
+  function resolveUserId() {
+    const tgUid = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id;
+    if (tgUid) {
+      try { localStorage.setItem('lilith_uid', String(tgUid)); } catch (e) {}
+      return String(tgUid);
+    }
+    const urlUid = (params.get('uid') || '').trim();
+    if (/^\d+$/.test(urlUid)) {
+      try { localStorage.setItem('lilith_uid', urlUid); } catch (e) {}
+      return urlUid;
+    }
+    try {
+      const savedUid = localStorage.getItem('lilith_uid');
+      if (savedUid && /^\d+$/.test(savedUid)) return savedUid;
+    } catch (e) {}
+    return 'guest';
   }
 
-  // ── Карта дня: открывается 1 раз в день; повторный клик по карте её НЕ меняет! ──
+  const currentUserId = resolveUserId();
+
+  function moscowTodayIso() {
+    try {
+      const parts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Europe/Moscow',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }).formatToParts(new Date());
+      const y = parts.find((p) => p.type === 'year').value;
+      const m = parts.find((p) => p.type === 'month').value;
+      const d = parts.find((p) => p.type === 'day').value;
+      return `${y}-${m}-${d}`;
+    } catch (e) {
+      const msk = new Date(Date.now() + 3 * 3600 * 1000);
+      return `${msk.getUTCFullYear()}-${String(msk.getUTCMonth() + 1).padStart(2, '0')}-${String(msk.getUTCDate()).padStart(2, '0')}`;
+    }
+  }
+
+  // Детерминированный индекс 0..21 (FNV-1a 32-bit), 1-в-1 совпадает с bot/services/tarot_deck.py
+  function dailyCardIndex(userId, dayIso) {
+    const str = `lilith:${userId}:${dayIso}`;
+    let h = 2166136261 >>> 0;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h % MAJOR_ARCANA.length;
+  }
+
+  function todayKey() {
+    return moscowTodayIso();
+  }
+
+  // ── Карта дня: синхронизирована с ботом; повторный клик по карте её НЕ меняет! ──
   let dailyOpened = false;
+
+  function getDailyOpenedKey() {
+    return `lilith_daily_opened_${currentUserId}_${todayKey()}`;
+  }
 
   function openDailyCardOnly() {
     if (dailyOpened) return; // Нажатие на уже открытую карту ничего не меняет
     haptic('medium');
-    const storageKey = 'lilith_daily_card_' + todayKey();
-    let idx = localStorage.getItem(storageKey);
-    if (idx === null || !MAJOR_ARCANA[Number(idx)]) {
-      idx = String(Math.floor(Math.random() * MAJOR_ARCANA.length));
-      localStorage.setItem(storageKey, idx);
-    }
-    const item = MAJOR_ARCANA[Number(idx)];
+    const idx = dailyCardIndex(currentUserId, todayKey());
+    try { localStorage.setItem(getDailyOpenedKey(), '1'); } catch (e) {}
+    const item = MAJOR_ARCANA[idx];
     applyDailyCard(item);
     dailyOpened = true;
   }
@@ -795,7 +845,7 @@
     adv.innerHTML = `<div class="daily-tag">✨ Твоя карта дня</div><br>${item.advice}`;
     adv.style.display = 'block';
     cardEl.classList.add('flipped');
-    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта. Новую карту можно вытянуть в боте ✨';
+    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта (совпадает с ботом). Новую карту можно вытянуть в боте ✨';
     document.getElementById('drawBtn').textContent = '🃏 Дополнительная карта в боте (1 💎)';
   }
 
@@ -808,11 +858,13 @@
     }
   }
 
-  // Если сегодня карта уже была открыта — сразу показываем её без повторного рандома
+  // Если сегодня карта уже была открыта — сразу показываем ту же самую карту дня
   (function restoreDailyCardIfOpened() {
-    const saved = localStorage.getItem('lilith_daily_card_' + todayKey());
-    if (saved !== null && MAJOR_ARCANA[Number(saved)]) {
-      applyDailyCard(MAJOR_ARCANA[Number(saved)]);
+    let opened = false;
+    try { opened = localStorage.getItem(getDailyOpenedKey()) === '1'; } catch (e) {}
+    if (opened) {
+      const idx = dailyCardIndex(currentUserId, todayKey());
+      applyDailyCard(MAJOR_ARCANA[idx]);
       dailyOpened = true;
     }
   })();
@@ -830,7 +882,6 @@
     birthInput.value = formatted;
   });
 
-  const params = new URLSearchParams(window.location.search);
   const dobParam = (params.get('dob') || '').trim();
   const savedBirth = localStorage.getItem('lilith_birth_date');
   birthInput.value = dobParam || savedBirth || '23.06.1988';
