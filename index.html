@@ -181,8 +181,8 @@
       margin: 14px 0 12px;
     }
     .tarot-card {
-      width: 210px;
-      height: 308px;
+      width: min(226px, 100%);
+      height: 390px;
       position: relative;
       transform-style: preserve-3d;
       transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
@@ -244,11 +244,16 @@
       text-transform: uppercase;
       font-weight: 700;
     }
-    .card-icon {
-      font-size: 62px;
-      margin: 4px 0;
-      filter: drop-shadow(0 0 14px rgba(240, 171, 252, 0.45));
+    .card-front { padding: 10px 8px; gap: 5px; }
+    .card-art {
+      display: block;
+      min-height: 0;
+      flex: 1 1 0;
+      width: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px #10051d88);
     }
+    .card-front .card-kw { max-width: 190px; }
     .card-name {
       font-size: 19px;
       font-weight: 800;
@@ -574,7 +579,7 @@
           </div>
           <div class="card-face card-front">
             <div class="card-num" id="cardNum">АРКАН</div>
-            <div class="card-icon" id="cardIcon">✨</div>
+            <img class="card-art" id="cardArt" alt="" referrerpolicy="no-referrer">
             <div class="card-name" id="cardName">—</div>
             <div class="card-kw" id="cardKw">—</div>
           </div>
@@ -592,7 +597,7 @@
     </div>
 
     <button class="btn btn-secondary" onclick="openBot('three_cards')">
-      🔮 Полный расклад на 3 карты в боте
+      🔮 Полный расклад на 3 карты в боте (3 💎)
     </button>
   </section>
 
@@ -676,9 +681,9 @@
   <div class="legal-footer">
     <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Политика конфиденциальности</a>
     <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Пользовательское соглашение</a>
-    <a href="mailto:militsamarsowie@gmail.com">Поддержка: militsamarsowie@gmail.com</a>
+    <a href="mailto:lilithwisesupport@gmail.com">Поддержка: lilithwisesupport@gmail.com</a>
   </div>
-  <div class="footer-link">v2.5 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
+  <div class="footer-link">v2.6 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
 </div>
 
 <script>
@@ -857,10 +862,42 @@
     dailyOpened = true;
   }
 
+  // Pamela Colman Smith, Rider–Waite (1909). Match cards by identity.
+  const scans = [
+    "https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/de/RWS_Tarot_01_Magician.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/8/88/RWS_Tarot_02_High_Priestess.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c3/RWS_Tarot_04_Emperor.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8d/RWS_Tarot_05_Hierophant.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_06_Lovers.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9b/RWS_Tarot_07_Chariot.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/RWS_Tarot_08_Strength.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/RWS_Tarot_09_Hermit.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e0/RWS_Tarot_11_Justice.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2b/RWS_Tarot_12_Hanged_Man.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d7/RWS_Tarot_13_Death.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f8/RWS_Tarot_14_Temperance.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/5/55/RWS_Tarot_15_Devil.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/5/53/RWS_Tarot_16_Tower.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/db/RWS_Tarot_17_Star.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7f/RWS_Tarot_18_Moon.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/dd/RWS_Tarot_20_Judgement.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/ff/RWS_Tarot_21_World.jpg"
+];
   function applyDailyCard(item) {
     const cardEl = document.getElementById('tarotCard');
-    document.getElementById('cardNum').textContent = 'АРКАН ' + item.num;
-    document.getElementById('cardIcon').textContent = item.icon;
+    const overrides = {'Шут': 0, 'Справедливость': 11, 'Сила': 8};
+    const number = overrides[item.name] ?? (MAJOR_ARCANA.indexOf(item) + 1);
+    const roman = ['0','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX','XX','XXI'];
+    document.getElementById('cardNum').textContent = 'АРКАН ' + roman[number];
+    const art = document.getElementById('cardArt');
+    art.alt = item.name + ' · Таро Райдера — Уэйта';
+    art.style.display = 'block';
+    art.onerror = () => { art.style.display = 'none'; };
+    art.src = scans[number];
     document.getElementById('cardName').textContent = item.name;
     document.getElementById('cardKw').textContent = item.kw;
     const adv = document.getElementById('cardAdvice');
