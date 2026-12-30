@@ -601,6 +601,39 @@
     @media (prefers-reduced-motion:reduce) {
       .star,.panel,.tab-btn,.btn,.tarot-card { animation:none!important; transition:none!important; }
     }
+body{padding:16px 15px calc(118px + env(safe-area-inset-bottom));min-height:100dvh}
+button{color:inherit;font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ico{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.header{gap:6px}.brand-sub{display:none}.brand-title{font-size:17px}.logo{width:40px;height:40px;flex-basis:40px}
+.user-chip{display:flex;align-items:center;gap:7px;padding:10px 14px;font-weight:650;font-size:13px;color:white}
+.user-chip svg{color:#d8baff;width:18px;height:18px}
+.hello{margin:11px 3px 4px;text-shadow:0 2px 9px #080320}
+.hello small,.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.7px;color:#ded6ff;font-weight:600}
+h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow-wrap:anywhere;margin-top:6px}
+.hero.box{position:relative;text-align:left;overflow:hidden;padding:24px 0 24px 5.5%;display:flex;flex-direction:column;align-items:flex-start;min-height:222px;gap:10px;background:radial-gradient(ellipse at 86% 30%,#af98ff55,transparent 58%),linear-gradient(125deg,#261953bb,#19154088);border-color:#e2d9ff61}
+.hero strong{font-size:clamp(25px,7.6vw,34px);margin:0}.hero .eyebrow{color:#ffe3aa}
+.fan{position:absolute;width:44%;right:1%;top:50%;transform:translateY(-50%);filter:drop-shadow(0 10px 10px #0805217a)}
+#hint{width:53%;font-size:14px;line-height:1.45;color:#e3defb;margin-bottom:7px}
+.reveal{margin-top:auto;background:linear-gradient(135deg,#fff,#e1d6ff);border-radius:24px;padding:13px clamp(10px,4vw,20px);color:#28174c;font-weight:700;font-size:clamp(12px,3.55vw,14px);box-shadow:0 4px 20px #bda9ff30}
+.sectionTitle{margin:10px 3px 1px;font-size:19px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.row{border:none;background:none;display:flex;text-align:left;align-items:center;gap:12px;width:100%;padding:16px 0;font-size:15px;font-weight:650}
+.row small{display:block;color:#dbd6f1;margin-top:5px;font-size:12px;font-weight:450;line-height:1.35}
+.row .ico:first-child{color:#d8c6ff}
+.row .ico:last-child{width:17px;height:17px;margin-left:auto;color:#e8e4ffb0}
+.tiles .row,.dock{background:var(--shine),rgba(22,17,50,.68);-webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);box-shadow:var(--edge);border:1px solid #e8e1ff42}
+.tiles .row{position:relative;flex-direction:column;align-items:flex-start;padding:17px 14px;border-radius:22px;gap:14px}
+.tiles .ico:first-child{width:29px;height:29px}.tiles .row:nth-child(2) .ico:first-child{color:#ffbfe1}.tiles .row:nth-child(3) .ico:first-child{color:#ffdfa8}.tiles .row:last-child .ico:first-child{color:#91dfff}
+.tiles .ico:last-child{position:absolute;right:13px;top:15px}
+.row:active,.hero:active,.user-chip:active{transform:scale(.98)}
+.dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));left:50%;transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:34px;background-color:#16122ccc;box-shadow:var(--edge),0 8px 26px #05041499}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border:0;border-radius:29px;background:transparent;color:#cec8e5;font-size:11px;font-weight:600}
+.dock button.selected{background:linear-gradient(135deg,#ece6ff47,#957aff42);box-shadow:inset 0 1px 1px #fff9,inset 0 0 0 1px #ffffff38;color:white}
+.identity{display:flex;gap:14px;align-items:center;overflow-wrap:anywhere}.identity span{font-size:13px;color:#dfdaf5}
+#initial{display:grid;place-items:center;flex:none;width:56px;height:56px;background:linear-gradient(130deg,#a388ec,#432587);border:1px solid #fff6;border-radius:50%;font:26px Georgia}
+.group{padding:2px 16px}.group .row+.row{border-top:1px solid #ffffff24}
+#panel-profile h1{font-size:29px;margin:12px 3px}
+@media(max-width:355px){.tiles .row{font-size:13px;padding:14px 10px}.brand-title{font-size:15px}.hero.box{min-height:202px}.matrix-controls{flex-wrap:wrap}.user-chip{padding:9px}}
   </style>
 </head>
 <body>
@@ -616,17 +649,25 @@
         <div class="brand-sub">Карта дня и Матрица Судьбы</div>
       </div>
     </div>
-    <div class="user-chip" id="userChip">✨ Гость</div>
+    <button class="user-chip" onclick="openBot('balance')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg>Баланс</button>
   </div>
 
-  <div class="tabs">
-    <button class="tab-btn active" id="tab-card" onclick="switchTab('card')">🃏 Карта</button>
-    <button class="tab-btn" id="tab-matrix" onclick="switchTab('matrix')">🔮 Матрица</button>
-    <button class="tab-btn" id="tab-reward" onclick="switchTab('reward')">💎 Кристалл</button>
-  </div>
-
-  <!-- 1. Бесплатная Карта Таро (1 раз в день, без бесконечной перетяжки!) -->
-  <section class="panel active" id="panel-card">
+<section class="panel active" id="panel-home">
+<div class="hello"><small id="today"></small><h1 id="greet">Привет</h1></div>
+<button class="hero box" onclick="switchTab('card');openDailyCardOnly()">
+<span class="eyebrow">✦ &nbsp; ТАРО</span><strong>Карта дня</strong>
+<span id="hint">Открой карту и узнай её совет на сегодня</span>
+<span class="reveal" id="reveal">Открыть карту →</span><svg class="fan" viewBox="0 0 180 220" aria-hidden="true">
+<defs><linearGradient id="lunar" x2=".8" y2="1"><stop stop-color="#8573ce"/><stop offset=".5" stop-color="#393378"/><stop offset="1" stop-color="#17133b"/></linearGradient>
+<g id="back"><rect x="-47" y="-80" width="94" height="160" rx="8" fill="url(#lunar)" stroke="#eee0ff"/>
+<rect x="-41" y="-74" width="82" height="148" rx="5" fill="none" stroke="#f8dda6" stroke-width=".8"/>
+<path d="M0 -70Q6 -50 37 -41Q32 0 37 41Q6 50 0 70Q-6 50 -37 41Q-32 0 -37 -41Q-6 -50 0 -70Z" fill="none" stroke="#ffe1a8" stroke-width=".65"/>
+<circle r="30" fill="none" stroke="#ffe1a8" stroke-dasharray="1 3"/>
+<path d="M0 -21A21 21 0 1 0 20 8A22 22 0 0 1 0 -21M10 -17Q10 -7 18 -7Q10 -7 10 3Q10 -7 3 -7Q10 -7 10 -17" fill="#ffebbf"/>
+<path d="M0 -55 3 -45 0 -35 -3 -45ZM0 55 3 45 0 35 -3 45Z" fill="#ffe1a8"/></g></defs>
+<use href="#back" transform="translate(67 113) rotate(-17)"/><use href="#back" transform="translate(112 106) rotate(13)"/>
+<path fill="ivory" d="M33 8Q33 24 47 24Q33 24 33 40Q33 24 19 24Q33 24 33 8M150 167Q150 185 166 185Q150 185 150 203Q150 185 134 185Q150 185 150 167"/></svg></button>
+<h2 class="sectionTitle">Что посмотрим?</h2><div class="tiles"><button class="row" onclick="openBot('three_cards')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg><span>Расклад Таро<small>3 карты · 3 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="openBot('')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 11C21 17 15 21 8 19L3 21 4 16C-3 1 21-2 21 11Z M8 11H8.3M12 11H12.3M16 11H16.3"/></svg><span>Спросить Лилит<small>Вопрос · 1 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg><span>Матрица<small>По дате рождения</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span>Кристаллы<small>+1 за просмотр</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button></div></section>  <section class="panel" id="panel-card">
     <div class="box">
       <h2>Карта дня</h2>
       <p class="desc" id="cardSubDesc">Нажми на карту — откроется твоя бесплатная карта дня с советом ✨</p>
@@ -739,14 +780,16 @@
     </button>
   </section>
 
-  <div class="legal-footer">
+<section class="panel" id="panel-profile"><h1>Личный кабинет</h1>
+<div class="box identity"><div id="initial">✦</div><div><h2 id="userChip">Гость</h2><span id="handle">Открой в Telegram для входа</span></div></div>
+<div class="box group"><button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg><span>Дата для Матрицы<small id="birthLabel">Указать дату</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="openBot('balance')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span>Баланс и VIP<small>Посмотреть в боте</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12M10 9 15 12 10 15Z"/></svg><span>Получить кристалл<small>За просмотр видео</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="openBot('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Мои разборы<small>Открытые разделы Матрицы в боте</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button></div><div class="legal-footer">
     <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Политика конфиденциальности</a>
     <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Пользовательское соглашение</a>
     <a href="mailto:lilithwisesupport@gmail.com">Поддержка: lilithwisesupport@gmail.com</a>
   </div>
-  <div class="footer-link">v2.12 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
-</div>
-
+  <div class="footer-link">v3.0 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
+</section>
+</div><nav class="dock" aria-label="Навигация"><button id="tab-home" onclick="switchTab('home')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Главная</button><button id="tab-card" onclick="switchTab('card')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg>Таро</button><button id="tab-matrix" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg>Матрица</button><button id="tab-profile" onclick="switchTab('profile')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21V19C4 11 20 11 20 19V21Z"/></svg>Профиль</button></nav>
 <script>
   // ── Telegram WebApp Init ───────────────────────────────────────────
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -781,13 +824,14 @@
   // Вкладки
   function switchTab(name) {
     haptic('light');
-    ['card', 'matrix', 'reward'].forEach((t) => {
-      document.getElementById('tab-' + t).classList.toggle('active', t === name);
-      document.getElementById('panel-' + t).classList.toggle('active', t === name);
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+    document.querySelectorAll('.dock button').forEach(b=>{
+      const active=b.id==='tab-'+(name==='reward'?'profile':name);
+      b.classList.toggle('selected',active);
+      if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
-    if (name === 'matrix' && !matrixRenderedOnce) {
-      calcMatrix(true);
-    }
+    if(name==='matrix' && !matrixRenderedOnce && birthInput.value) calcMatrix(true);
+    window.scrollTo(0,0);
   }
 
   // ── 22 Старших Аркана ──────────────────────────────────────────────
@@ -964,6 +1008,8 @@
     const adv = document.getElementById('cardAdvice');
     adv.innerHTML = `<div class="daily-tag">✨ Твоя карта дня</div><br>${item.advice}`;
     adv.style.display = 'block';
+    document.getElementById('hint').textContent=item.name+' · '+item.kw;
+    document.getElementById('reveal').textContent='Посмотреть →';
     cardEl.classList.add('flipped');
     document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта (совпадает с ботом). В боте можно получить глубокий ИИ-разбор этой карты или вытянуть новую ✨';
     document.getElementById('drawBtn').textContent = 'Подробный разбор карты';
@@ -1005,8 +1051,10 @@
   });
 
   const dobParam = (params.get('dob') || '').trim();
-  const savedBirth = localStorage.getItem('lilith_birth_date');
-  birthInput.value = dobParam || savedBirth || '23.06.1988';
+  const birthKey='lilith_birth_date_'+currentUserId;
+  let savedBirth='';
+  try{savedBirth=localStorage.getItem(birthKey)||''}catch(e){}
+  birthInput.value = dobParam || savedBirth || '';
 
   // ── Канонический калькулятор Матрицы Судьбы (совпадает с lilith_matrix.py) ──
   function digitsSum(n) {
@@ -1323,7 +1371,9 @@
       return;
     }
 
-    localStorage.setItem('lilith_birth_date', `${String(day).padStart(2,'0')}.${String(month).padStart(2,'0')}.${year}`);
+    const dob=`${String(day).padStart(2,'0')}.${String(month).padStart(2,'0')}.${year}`;
+    document.getElementById('birthLabel').textContent=dob+' · изменить';
+    try{localStorage.setItem(birthKey,dob)}catch(e){}
     currentMatrix = computeFullMatrix(day, month, year);
     matrixRenderedOnce = true;
     selectedNodeKey = 'E';
@@ -1371,11 +1421,21 @@
   const rawBlockId = (params.get('blockId') || DEFAULT_BLOCK_ID).replace(/^bot-/, '').trim();
   const isDebug = params.get('debug') === 'true';
 
+  const person=tg?.initDataUnsafe?.user;
+  const first=person?.first_name?.trim();
+  document.getElementById('today').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(new Date());
+  document.getElementById('greet').textContent=first?'Привет, '+first:'Привет';
+  if(first){
+    document.getElementById('initial').textContent=Array.from(first)[0].toUpperCase();
+    document.getElementById('userChip').textContent=first;
+    document.getElementById('handle').textContent=person.username?'@'+person.username:'Telegram';
+  }
+  if(birthInput.value)document.getElementById('birthLabel').textContent=birthInput.value+' · изменить';
   if (params.get('blockId') || params.get('tab') === 'reward') {
     switchTab('reward');
   } else if (params.get('tab') === 'matrix') {
     switchTab('matrix');
-  }
+  } else switchTab(['profile','card'].includes(params.get('tab'))?params.get('tab'):'home');
 
   function getAdsCountToday() {
     const key = 'lilith_ads_' + todayKey();
