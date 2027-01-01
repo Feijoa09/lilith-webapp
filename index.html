@@ -626,14 +626,88 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
 .tiles .ico:first-child{width:29px;height:29px}.tiles .row:nth-child(2) .ico:first-child{color:#ffbfe1}.tiles .row:nth-child(3) .ico:first-child{color:#ffdfa8}.tiles .row:last-child .ico:first-child{color:#91dfff}
 .tiles .ico:last-child{position:absolute;right:13px;top:15px}
 .row:active,.hero:active,.user-chip:active{transform:scale(.98)}
-.dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));width:min(440px,calc(100% - 24px));left:50%;transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(4,1fr);padding:5px;border-radius:34px;background-color:#16122ccc;box-shadow:var(--edge),0 8px 26px #05041499}
-.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:56px;border:0;border-radius:29px;background:transparent;color:#cec8e5;font-size:11px;font-weight:600}
+.dock{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));width:min(450px,calc(100% - 20px));left:50%;transform:translateX(-50%);z-index:20;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:5px;border-radius:34px;background-color:#16122ccc;box-shadow:var(--edge),0 8px 26px #05041499}
+.dock button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;border:0;border-radius:26px;background:transparent;color:#cec8e5;font-size:10.5px;font-weight:600;padding:4px 2px}
+.dock button .ico{width:21px;height:21px}
 .dock button.selected{background:linear-gradient(135deg,#ece6ff47,#957aff42);box-shadow:inset 0 1px 1px #fff9,inset 0 0 0 1px #ffffff38;color:white}
 .identity{display:flex;gap:14px;align-items:center;overflow-wrap:anywhere}.identity span{font-size:13px;color:#dfdaf5}
 #initial{display:grid;place-items:center;flex:none;width:56px;height:56px;background:linear-gradient(130deg,#a388ec,#432587);border:1px solid #fff6;border-radius:50%;font:26px Georgia}
 .group{padding:2px 16px}.group .row+.row{border-top:1px solid #ffffff24}
 #panel-profile h1{font-size:29px;margin:12px 3px}
-@media(max-width:355px){.tiles .row{font-size:13px;padding:14px 10px}.brand-title{font-size:15px}.hero.box{min-height:202px}.matrix-controls{flex-wrap:wrap}.user-chip{padding:9px}}
+
+/* In-app Subtabs, AI Reports, 3-Card Spread, Zodiac, Chat, Matrix Sections & Tariffs */
+.subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border-radius:22px;background:var(--shine),var(--pane);border:1px solid #d6dcff38;box-shadow:var(--edge)}
+.subtab-btn{min-height:38px;border:0;border-radius:17px;background:transparent;color:#dcd6f7;font-size:12.5px;font-weight:650;padding:6px 4px}
+.subtab-btn.active{background:linear-gradient(145deg,#ffffff47,#9f85ff42);color:#fff;box-shadow:inset 0 1px 1px #fff8}
+.submode{display:none;flex-direction:column;gap:12px}.submode.active{display:flex}
+
+.ai-report{margin-top:12px;padding:14px 15px;border-radius:18px;background:var(--shine),rgba(19,14,52,.62);border:1px solid #e6e0ff40;font-size:13.8px;line-height:1.56;color:#f7f4ff;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}
+.ai-report strong{color:#fde68a}
+.need-crystals-box{margin-top:10px;padding:13px;border-radius:18px;background:rgba(236,72,153,.14);border:1px solid rgba(244,114,182,.42);text-align:center;font-size:13px;line-height:1.45}
+.need-crystals-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.need-crystals-actions .btn{flex:1;min-width:130px;min-height:40px;font-size:12.5px;padding:8px 12px}
+
+.discuss-wrap{margin-top:10px;padding:12px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid #e6e5ff2e;display:flex;flex-direction:column;gap:8px}
+.discuss-title{font-size:12px;font-weight:700;color:#e9d5ff;letter-spacing:.2px}
+.discuss-log{display:flex;flex-direction:column;gap:7px}
+.d-msg{padding:9px 11px;border-radius:13px;font-size:13px;line-height:1.45;white-space:pre-wrap}
+.d-msg.u{background:rgba(147,51,234,.28);border:1px solid rgba(216,180,254,.32);align-self:flex-end;max-width:90%}
+.d-msg.b{background:rgba(17,15,51,.65);border:1px solid rgba(230,229,255,.22);align-self:flex-start;max-width:96%}
+.inline-form{display:flex;gap:7px;align-items:center}
+.text-input,.area-input{width:100%;border-radius:16px;padding:11px 13px;background:var(--shine),rgba(15,12,44,.65);border:1px solid #e6e5ff38;color:#fff;font:inherit;font-size:14px;outline:none}
+.area-input{min-height:76px;resize:vertical;line-height:1.45}
+.text-input::placeholder,.area-input::placeholder{color:#c4b5fd99}
+.send-mini{flex:none;border:0;border-radius:16px;padding:0 15px;height:42px;font-weight:700;font-size:13px;background:linear-gradient(125deg,#6355d8,#9b45c7);color:#fff;box-shadow:var(--edge)}
+.send-mini:disabled,.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.spread-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.mini-card{padding:9px 7px;border-radius:15px;background:var(--shine),rgba(22,17,56,.72);border:1px solid #edeaff42;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px}
+.mini-pos{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:#fde68a;font-weight:700}
+.mini-art{width:100%;max-width:74px;aspect-ratio:3/5;object-fit:cover;border-radius:8px;border:1px solid #fff4}
+.mini-art.rev{transform:rotate(180deg)}
+.mini-fallback{width:100%;max-width:74px;aspect-ratio:3/5;border-radius:8px;border:1px solid #fff3;display:grid;place-items:center;font-size:26px;background:radial-gradient(circle,#6d4aff33,#150f38)}
+.mini-name{font-size:11.5px;font-weight:700;line-height:1.25;color:#fff}
+
+.zodiac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:10px}
+.z-btn{padding:10px 6px;border-radius:15px;background:var(--shine),rgba(25,19,60,.58);border:1px solid #e6e5ff30;font-size:12.5px;font-weight:650;color:#f3efff;text-align:center}
+.z-btn.active{background:linear-gradient(135deg,#8b5cf666,#ec48994d);border-color:#f5d0fe99}
+
+/* Dedicated Chat Tab */
+.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px}
+.chat-persona{display:flex;align-items:center;gap:11px}
+.chat-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;border:1px solid #f3e8ff66;flex:none}
+.chat-persona h2{font-size:16px;margin:0}
+.chat-persona small{display:block;font-size:11.5px;color:#d8b4fe;margin-top:2px}
+.ghost-btn{border:1px solid #ffffff2e;background:rgba(255,255,255,.06);border-radius:14px;padding:6px 10px;font-size:11.5px;color:#e5defc}
+.chat-feed{display:flex;flex-direction:column;gap:10px;min-height:46dvh;max-height:58dvh;overflow-y:auto;padding:14px;border-radius:24px;background:var(--shine),var(--pane);border:1px solid #d6dcff38;box-shadow:var(--edge)}
+.c-row{display:flex;flex-direction:column;max-width:88%}
+.c-row.assistant{align-self:flex-start}
+.c-row.user{align-self:flex-end}
+.c-bubble{padding:11px 14px;border-radius:18px;font-size:13.8px;line-height:1.52;white-space:pre-wrap;overflow-wrap:anywhere}
+.c-row.assistant .c-bubble{background:rgba(26,21,66,.84);border:1px solid #e6e5ff33;border-bottom-left-radius:5px;color:#faf7ff}
+.c-row.user .c-bubble{background:linear-gradient(130deg,#6247d6,#9b3ec2);border:1px solid #ffffff3b;border-bottom-right-radius:5px;color:#fff}
+.quick-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.chip-btn{border:1px solid #e5dcff3b;background:rgba(167,139,250,.14);color:#efeaff;padding:7px 11px;border-radius:999px;font-size:12px}
+.chat-bar{display:flex;gap:8px;align-items:flex-end;padding:10px;border-radius:22px;background:var(--shine),var(--pane);border:1px solid #d6dcff38;box-shadow:var(--edge)}
+.chat-bar textarea{flex:1;max-height:110px;min-height:42px;height:42px;resize:none;border:0;background:transparent;color:#fff;font:inherit;font-size:14px;padding:10px 8px;outline:none;line-height:1.35}
+.chat-bar textarea::placeholder{color:#cbc2f299}
+.chat-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6f52e8,#b344c9);color:#fff;box-shadow:var(--edge)}
+
+/* 12 Matrix Sections & Tariffs */
+.sec-list{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.sec-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:12px 13px;border-radius:16px;background:var(--shine),rgba(24,19,58,.6);border:1px solid #e6e5ff30;text-align:left;font-size:13.5px;font-weight:650;color:#f7f4ff}
+.sec-btn.active{border-color:#f0abfc99;background:linear-gradient(135deg,rgba(139,92,246,.32),rgba(236,72,153,.18))}
+.sec-badge{flex:none;font-size:11px;font-weight:700;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid #ffffff29;color:#f5d0fe}
+.tariff-list{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.tariff-item{padding:13px 14px;border-radius:18px;background:var(--shine),rgba(25,20,62,.58);border:1px solid #e6e5ff33;display:flex;flex-direction:column;gap:9px}
+.tariff-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tariff-top strong{font-size:14.5px;color:#fff}
+.tariff-top span{font-size:13px;font-weight:700;color:#fde68a}
+.tariff-btns{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.t-btn{padding:9px 8px;border-radius:14px;border:1px solid #ffffff36;font-size:12.5px;font-weight:700;text-align:center;color:#fff;background:linear-gradient(125deg,#5a4ad1,#8e43c7)}
+.t-btn.alt{background:rgba(255,255,255,.08)}
+.profile-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:365px){.dock button{font-size:9.8px}.tiles .row{font-size:13px;padding:14px 10px}.brand-title{font-size:15px}.hero.box{min-height:202px}.matrix-controls{flex-wrap:wrap}.user-chip{padding:9px}.profile-fields,.tariff-btns{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -649,12 +723,12 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
         <div class="brand-sub">Карта дня и Матрица Судьбы</div>
       </div>
     </div>
-    <button class="user-chip" onclick="openBot('balance')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg>Баланс</button>
+    <button class="user-chip" id="balanceChip" onclick="switchTab('profile')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span id="balanceChipText">Баланс</span></button>
   </div>
 
 <section class="panel active" id="panel-home">
 <div class="hello"><small id="today"></small><h1 id="greet">Привет</h1></div>
-<button class="hero box" onclick="switchTab('card');openDailyCardOnly()">
+<button class="hero box" onclick="openTarotMode('daily');openDailyCardOnly()">
 <span class="eyebrow">✦ &nbsp; ТАРО</span><strong>Карта дня</strong>
 <span id="hint">Открой карту и узнай её совет на сегодня</span>
 <span class="reveal" id="reveal">Открыть карту →</span><svg class="fan" viewBox="0 0 180 220" aria-hidden="true">
@@ -667,47 +741,117 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
 <path d="M0 -55 3 -45 0 -35 -3 -45ZM0 55 3 45 0 35 -3 45Z" fill="#ffe1a8"/></g></defs>
 <use href="#back" transform="translate(67 113) rotate(-17)"/><use href="#back" transform="translate(112 106) rotate(13)"/>
 <path fill="ivory" d="M33 8Q33 24 47 24Q33 24 33 40Q33 24 19 24Q33 24 33 8M150 167Q150 185 166 185Q150 185 150 203Q150 185 134 185Q150 185 150 167"/></svg></button>
-<h2 class="sectionTitle">Что посмотрим?</h2><div class="tiles"><button class="row" onclick="openBot('three_cards')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg><span>Расклад Таро<small>3 карты · 3 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="openBot('')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 11C21 17 15 21 8 19L3 21 4 16C-3 1 21-2 21 11Z M8 11H8.3M12 11H12.3M16 11H16.3"/></svg><span>Спросить Лилит<small>Вопрос · 1 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg><span>Матрица<small>По дате рождения</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span>Кристаллы<small>+1 за просмотр</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button></div></section>  <section class="panel" id="panel-card">
-    <div class="box">
-      <h2>Карта дня</h2>
-      <p class="desc" id="cardSubDesc">Нажми на карту — откроется твоя бесплатная карта дня с советом ✨</p>
+<h2 class="sectionTitle">Что посмотрим?</h2>
+<div class="tiles">
+  <button class="row" onclick="openTarotMode('three')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg><span>Расклад Таро<small id="homeThreePrice">3 карты · 3 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+  <button class="row" onclick="switchTab('chat')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 11C21 17 15 21 8 19L3 21 4 16C-3 1 21-2 21 11Z M8 11H8.3M12 11H12.3M16 11H16.3"/></svg><span>Спросить Лилит<small id="homeChatPrice">Личный чат · 1 💎</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+  <button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg><span>Матрица<small>Схема и 12 разборов</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+  <button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span>Кристаллы<small>+1 за просмотр</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+</div>
+<button class="btn btn-secondary" onclick="openTarotMode('horoscope')" style="margin-top:2px;">✨ Гороскоп для 12 знаков · Бесплатно</button>
+</section>
 
-      <div class="tarot-stage">
-        <div class="tarot-card" id="tarotCard" onclick="openDailyCardOnly()">
-          <div class="card-face card-back">
-            <div class="card-back-frame"></div>
-            <div class="card-back-ornament">🌙</div>
-            <div class="card-back-hint">Нажми, чтобы открыть карту дня</div>
-          </div>
-          <div class="card-face card-front">
-            <div class="card-num" id="cardNum">АРКАН</div>
-            <img class="card-art" id="cardArt" alt="" referrerpolicy="no-referrer">
-            <div class="card-name" id="cardName">—</div>
-            <div class="card-kw" id="cardKw">—</div>
+  <!-- 1. Таро: Карта дня + Расклад 3 карты (3 💎) + Гороскоп -->
+  <section class="panel" id="panel-card">
+    <div class="subtabs" role="tablist">
+      <button class="subtab-btn active" id="subtab-daily" onclick="openTarotMode('daily')">🃏 Карта дня</button>
+      <button class="subtab-btn" id="subtab-three" onclick="openTarotMode('three')">🔮 3 карты</button>
+      <button class="subtab-btn" id="subtab-horoscope" onclick="openTarotMode('horoscope')">✨ Гороскоп</button>
+    </div>
+
+    <!-- Режим 1: Карта дня и Доп. карта -->
+    <div class="submode active" id="tarotMode-daily">
+      <div class="box">
+        <h2>Карта дня</h2>
+        <p class="desc" id="cardSubDesc">Нажми на карту — откроется твоя бесплатная карта дня с советом ✨</p>
+
+        <div class="tarot-stage">
+          <div class="tarot-card" id="tarotCard" onclick="openDailyCardOnly()">
+            <div class="card-face card-back">
+              <div class="card-back-frame"></div>
+              <div class="card-back-ornament">🌙</div>
+              <div class="card-back-hint">Нажми, чтобы открыть карту дня</div>
+            </div>
+            <div class="card-face card-front">
+              <div class="card-num" id="cardNum">АРКАН</div>
+              <img class="card-art" id="cardArt" alt="" referrerpolicy="no-referrer">
+              <div class="card-name" id="cardName">—</div>
+              <div class="card-kw" id="cardKw">—</div>
+            </div>
           </div>
         </div>
+
+        <div class="advice-box" id="cardAdvice"></div>
+
+        <button class="btn" id="drawBtn" onclick="onCardButtonClick()" style="margin-top: 12px;">
+          🃏 Открыть карту дня
+        </button>
+        <div id="dailyAiWrap"></div>
+
+        <button class="btn btn-secondary" id="extraCardBtn" onclick="drawExtraCardInApp()" style="margin-top: 8px; display: none;">
+          🃏 Дополнительная карта (1 💎)
+        </button>
+        <div id="extraCardWrap"></div>
       </div>
 
-      <div class="advice-box" id="cardAdvice"></div>
-
-      <button class="btn" id="drawBtn" onclick="onCardButtonClick()" style="margin-top: 12px;">
-        🃏 Открыть карту дня
-      </button>
-      <button class="btn btn-secondary" id="extraCardBtn" onclick="openBot('extra_card')" style="margin-top: 8px; display: none;">
-        🃏 Дополнительная карта в боте (1 💎)
+      <button class="btn btn-secondary" onclick="openTarotMode('three')">
+        🔮 Полный расклад на 3 карты (3 💎)
       </button>
     </div>
 
-    <button class="btn btn-secondary" onclick="openBot('three_cards')">
-      🔮 Полный расклад на 3 карты в боте (3 💎)
-    </button>
+    <!-- Режим 2: Расклад на 3 карты (3 💎) -->
+    <div class="submode" id="tarotMode-three">
+      <div class="box">
+        <h2>Расклад на 3 карты</h2>
+        <p class="desc">Прошлое · Настоящее · Будущее. Напиши свой вопрос или оставь поле пустым для общего расклада ✨</p>
+        <textarea class="area-input" id="threeQuestionInput" maxlength="400" placeholder="Например: Как будут складываться наши отношения в ближайший месяц?"></textarea>
+        <button class="btn" id="threeRunBtn" onclick="runThreeCardsInApp()" style="margin-top: 10px;">
+          🔮 Разложить 3 карты (3 💎)
+        </button>
+        <div id="threeResultWrap"></div>
+      </div>
+    </div>
+
+    <!-- Режим 3: Бесплатный гороскоп 12 знаков -->
+    <div class="submode" id="tarotMode-horoscope">
+      <div class="box">
+        <h2>Звёздный гороскоп</h2>
+        <p class="desc">Выбери свой знак зодиака — Лилит даст свежее напутствие на сегодня (всегда бесплатно) 🌙</p>
+        <div class="zodiac-grid" id="zodiacGrid"></div>
+        <div id="horoscopeResultWrap"></div>
+      </div>
+    </div>
   </section>
 
-  <!-- 2. Бесплатная Интерактивная Матрица Судьбы -->
+  <!-- 2. Отдельный Чат «Спросить Лилит» -->
+  <section class="panel" id="panel-chat">
+    <div class="box chat-head">
+      <div class="chat-persona">
+        <img class="chat-avatar" id="chatAvatar" alt="Лилит" />
+        <div>
+          <h2>Чат с Лилит</h2>
+          <small id="chatSubtitle">Личный разбор по твоей Матрице · 1 💎 за вопрос</small>
+        </div>
+      </div>
+      <button class="ghost-btn" onclick="clearChatInApp()">Очистить</button>
+    </div>
+
+    <div class="chat-feed" id="chatFeed"></div>
+    <div id="chatErrorWrap"></div>
+
+    <div class="chat-bar">
+      <textarea id="chatInput" rows="1" maxlength="500" placeholder="Напиши Лилит свой вопрос или ситуацию…"></textarea>
+      <button class="chat-send" id="chatSendBtn" onclick="sendChatInApp()" aria-label="Отправить">
+        <svg aria-hidden="true" class="ico" viewBox="0 0 24 24" style="width:20px;height:20px;"><path d="M22 2 11 13 M22 2 15 22 11 13 2 9 22 2Z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <!-- 3. Интерактивная Матрица Судьбы + все 12 ИИ-разборов -->
   <section class="panel" id="panel-matrix">
     <div class="box">
       <h2>Матрица Судьбы</h2>
-      <p class="desc">Введи дату рождения — построится твоя полная схема Матрицы с 32 точками и чакрами.</p>
+      <p class="desc">Введи дату рождения — построится твоя полная схема Матрицы с 32 точками, чакрами и 12 глубокими разборами.</p>
 
       <div class="matrix-controls">
         <input class="date-input" id="birthInput" type="text" inputmode="numeric" placeholder="23.06.1988" maxlength="10" />
@@ -742,17 +886,20 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       </div>
     </div>
 
-    <button class="btn btn-secondary" onclick="openBot('matrix')">
-      📖 12 разборов вашей матрицы
-    </button>
+    <div class="box" id="matrixSectionsBox">
+      <h2>📖 12 глубоких разборов Матрицы</h2>
+      <p class="desc" id="matrixSectionsHint">1-й разбор любого раздела — БЕСПЛАТНО! Уже открытые разделы доступны всегда без повторной оплаты ✨</p>
+      <div id="matrixReportWrap"></div>
+      <div class="sec-list" id="matrixSectionsList"></div>
+    </div>
   </section>
 
-  <!-- 3. Бонусный кристалл за просмотр видео -->
+  <!-- 4. Бонусный кристалл за просмотр видео (БЕЗ паузы 5 минут!) -->
   <section class="panel" id="panel-reward">
     <div class="box" style="text-align:center;">
       <h2>Получить кристалл</h2>
       <p class="desc">
-        Посмотри короткое видео от партнёров — и <strong>+1 кристалл 💎</strong> автоматически зачислится на твой баланс в боте <strong>@lilith_taro_bot</strong>.
+        Посмотри короткое видео от партнёров — и <strong>+1 кристалл 💎</strong> сразу зачислится на твой баланс (до 5 роликов в сутки без пауз!).
       </p>
 
       <div class="reward-badge">
@@ -762,7 +909,6 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
 
       <div class="reward-meta">
         <span id="adsTodayLabel">📺 Сегодня: 0 из 5</span>
-        <span>⏳ Пауза: 5 мин</span>
       </div>
 
       <button class="btn" id="watchBtn" onclick="startAd()">
@@ -775,21 +921,86 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       Просмотр рекламы полностью добровольный. Карта дня и полный расчёт схемы Матрицы Судьбы доступны бесплатно без просмотра рекламы.
     </p>
 
-    <button class="btn btn-secondary" onclick="closeApp()">
-      Вернуться в бота
+    <button class="btn btn-secondary" onclick="switchTab('profile')">
+      ← К балансу и профилю
     </button>
   </section>
 
-<section class="panel" id="panel-profile"><h1>Личный кабинет</h1>
-<div class="box identity"><div id="initial">✦</div><div><h2 id="userChip">Гость</h2><span id="handle">Открой в Telegram для входа</span></div></div>
-<div class="box group"><button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg><span>Дата для Матрицы<small id="birthLabel">Указать дату</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="openBot('balance')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 9 7 3H17L22 9 12 21Z M2 9H22 M12 21 8 9 12 3 16 9Z"/></svg><span>Баланс и VIP<small>Посмотреть в боте</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button><button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12M10 9 15 12 10 15Z"/></svg><span>Получить кристалл<small>За просмотр видео</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button><button class="row" onclick="openBot('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Мои разборы<small>Открытые разделы Матрицы в боте</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M6 18 18 6 M6 6H18V18"/></svg></button></div><div class="legal-footer">
-    <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Политика конфиденциальности</a>
-    <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Пользовательское соглашение</a>
-    <a href="mailto:lilithwisesupport@gmail.com">Поддержка: lilithwisesupport@gmail.com</a>
-  </div>
-  <div class="footer-link">v3.0 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
-</section>
-</div><nav class="dock" aria-label="Навигация"><button id="tab-home" onclick="switchTab('home')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Главная</button><button id="tab-card" onclick="switchTab('card')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg>Таро</button><button id="tab-matrix" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg>Матрица</button><button id="tab-profile" onclick="switchTab('profile')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21V19C4 11 20 11 20 19V21Z"/></svg>Профиль</button></nav>
+  <!-- 5. Личный кабинет, Баланс, Пополнение (СБП / Крипта / Stars) и Рефералка -->
+  <section class="panel" id="panel-profile">
+    <h1>Личный кабинет</h1>
+    <div class="box identity">
+      <div id="initial">✦</div>
+      <div style="flex:1;">
+        <h2 id="userChip">Гость</h2>
+        <span id="handle">Открой в Telegram для входа</span>
+        <div id="profileVipLine" style="margin-top:4px;font-size:12.5px;color:#fde68a;font-weight:700;"></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>Мои данные</h2>
+      <p class="desc">Лилит обращается к тебе по имени и учитывает твою дату рождения во всех раскладах и чате ✨</p>
+      <div class="profile-fields">
+        <input class="text-input" id="profileNameInput" type="text" maxlength="35" placeholder="Твоё имя" />
+        <input class="text-input" id="profileDobInput" type="text" inputmode="numeric" maxlength="10" placeholder="ДД.ММ.ГГГГ" />
+      </div>
+      <button class="btn btn-secondary" id="saveProfileBtn" onclick="saveProfileInApp()" style="margin-top:9px;">💾 Сохранить данные</button>
+      <div class="status-msg" id="profileSaveMsg"></div>
+      <span id="birthLabel" style="display:none;"></span>
+    </div>
+
+    <div class="box" id="balanceTopupBox">
+      <h2 id="profileBalanceHeading">💎 Пополнить кристаллы и VIP</h2>
+      <p class="desc">Карта дня и 1-й раздел Матрицы — бесплатно · Расклад 3 карты — 3 💎 · Чат с Лилит, доп. карта и раздел Матрицы — 1 💎</p>
+      <div id="paymentStatusWrap"></div>
+      <div class="tariff-list">
+        <div class="tariff-item">
+          <div class="tariff-top"><strong>⚡️ 10 кристаллов</strong><span>99 ₽ · 50 ⭐️</span></div>
+          <div class="tariff-btns">
+            <button class="t-btn" onclick="buyTariffInApp('pack_10','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn alt" onclick="buyTariffInApp('pack_10','stars')">⭐️ 50 Stars</button>
+          </div>
+        </div>
+        <div class="tariff-item">
+          <div class="tariff-top"><strong>🔮 30 кристаллов (−20%)</strong><span>249 ₽ · 125 ⭐️</span></div>
+          <div class="tariff-btns">
+            <button class="t-btn" onclick="buyTariffInApp('pack_30','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn alt" onclick="buyTariffInApp('pack_30','stars')">⭐️ 125 Stars</button>
+          </div>
+        </div>
+        <div class="tariff-item">
+          <div class="tariff-top"><strong>👑 VIP-безлимит на 30 дней</strong><span>390 ₽ · 195 ⭐️</span></div>
+          <div class="tariff-btns">
+            <button class="t-btn" onclick="buyTariffInApp('vip_30','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn alt" onclick="buyTariffInApp('vip_30','stars')">⭐️ 195 Stars</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box group">
+      <button class="row" onclick="switchTab('reward')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12A8 8 0 1 1 20 12A8 8 0 1 1 4 12M10 9 15 12 10 15Z"/></svg><span>Бесплатный кристалл (+1 💎)<small>За короткое видео (до 5 в день без пауз)</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+      <button class="row" onclick="shareReferralInApp()"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M16 21V19C16 15 8 15 8 19V21 M12 11A4 4 0 1 0 12 3A4 4 0 1 0 12 11 M19 8V14 M16 11H22"/></svg><span>Пригласить подругу (+2 💎)<small id="refCountLabel">Тебе +2 💎 и подруге +1 💎 к стартовым</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+      <button class="row" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20"/></svg><span>Мои 12 разборов Матрицы<small>Открыть прямо в приложении</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M9 5 16 12 9 19"/></svg></button>
+    </div>
+
+    <div class="legal-footer">
+      <a href="https://telegra.ph/Politika-konfidencialnosti-12-07-89" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Политика конфиденциальности</a>
+      <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Пользовательское соглашение</a>
+      <a href="mailto:lilithwisesupport@gmail.com">Поддержка: lilithwisesupport@gmail.com</a>
+    </div>
+    <div class="footer-link">v3.1 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
+  </section>
+</div>
+
+<nav class="dock" aria-label="Навигация">
+  <button id="tab-home" onclick="switchTab('home')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 11 12 3 21 11V21H15V14H9V21H3Z"/></svg>Главная</button>
+  <button id="tab-card" onclick="switchTab('card')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 5 2 6 6 21 10 20 M9 2H21V19H9Z M15 6Q15 10 12 10Q15 10 15 14Q15 10 18 10Q15 10 15 6Z"/></svg>Таро</button>
+  <button id="tab-chat" onclick="switchTab('chat')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M21 11C21 17 15 21 8 19L3 21 4 16C-3 1 21-2 21 11Z M8 11H8.3M12 11H12.3M16 11H16.3"/></svg>Чат</button>
+  <button id="tab-matrix" onclick="switchTab('matrix')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2 22 12 12 22 2 12Z M5 5H19V19H5Z M12 9 15 12 12 15 9 12Z"/></svg>Матрица</button>
+  <button id="tab-profile" onclick="switchTab('profile')"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7 M4 21V19C4 11 20 11 20 19V21Z"/></svg>Профиль</button>
+</nav>
 <script>
   // ── Telegram WebApp Init ───────────────────────────────────────────
   const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
@@ -821,8 +1032,13 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     starsEl.appendChild(s);
   }
 
-  // Вкладки
+  // Вкладки и под-режимы Таро
   function switchTab(name) {
+    if (name === 'balance') name = 'profile';
+    if (name === 'three' || name === 'horoscope' || name === 'daily') {
+      openTarotMode(name);
+      return;
+    }
     haptic('light');
     document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
     document.querySelectorAll('.dock button').forEach(b=>{
@@ -831,7 +1047,18 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
     });
     if(name==='matrix' && !matrixRenderedOnce && birthInput.value) calcMatrix(true);
+    if(name==='chat') setTimeout(scrollChatBottom, 30);
     window.scrollTo(0,0);
+  }
+
+  function openTarotMode(mode) {
+    switchTab('card');
+    ['daily', 'three', 'horoscope'].forEach((m) => {
+      const btn = document.getElementById('subtab-' + m);
+      const pane = document.getElementById('tarotMode-' + m);
+      if (btn) btn.classList.toggle('active', m === mode);
+      if (pane) pane.classList.toggle('active', m === mode);
+    });
   }
 
   // ── 22 Старших Аркана ──────────────────────────────────────────────
@@ -1011,8 +1238,8 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     document.getElementById('hint').textContent=item.name+' · '+item.kw;
     document.getElementById('reveal').textContent='Посмотреть →';
     cardEl.classList.add('flipped');
-    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня уже открыта (совпадает с ботом). В боте можно получить глубокий ИИ-разбор этой карты или вытянуть новую ✨';
-    document.getElementById('drawBtn').textContent = 'Подробный разбор карты';
+    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня открыта. Получи глубокий персональный ИИ-разбор ниже или вытяни дополнительную карту ✨';
+    document.getElementById('drawBtn').textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
     const extraBtn = document.getElementById('extraCardBtn');
     if (extraBtn) extraBtn.style.display = 'flex';
   }
@@ -1021,8 +1248,7 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     if (!dailyOpened) {
       openDailyCardOnly();
     } else {
-      // Переход в бота — сразу открывает глубокий бесплатный ИИ-разбор твоей карты дня
-      openBot('daily_card');
+      loadDailyAiReading();
     }
   }
 
@@ -1413,30 +1639,699 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     document.getElementById('chakraBody').innerHTML = chRows;
 
     resEl.style.display = 'flex';
+    const profDob = document.getElementById('profileDobInput');
+    if (profDob && !profDob.value) profDob.value = dob;
+    if (!silent && tg && tg.initData) {
+      apiCall('/profile', { birth_date: dob }).then((r) => {
+        if (r && r.ok) applyServerUser(r.user, r.sections);
+      }).catch(() => {});
+    }
   }
 
-  // ── AdsGram Rewarded Video ─────────────────────────────────────────
+  // ── Full-Stack Backend API & In-App Features ───────────────────────
+  const API_BASE = (params.get('api') || 'https://lilith-fortune-feijoa09.mia0.amvera.tech/api').replace(/\/+$/, '');
   const DEFAULT_BLOCK_ID = '63991';
-
   const rawBlockId = (params.get('blockId') || DEFAULT_BLOCK_ID).replace(/^bot-/, '').trim();
   const isDebug = params.get('debug') === 'true';
 
-  const person=tg?.initDataUnsafe?.user;
-  const first=person?.first_name?.trim();
-  document.getElementById('today').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long',timeZone:'Europe/Moscow'}).format(new Date());
-  document.getElementById('greet').textContent=first?'Привет, '+first:'Привет';
-  if(first){
-    document.getElementById('initial').textContent=Array.from(first)[0].toUpperCase();
-    document.getElementById('userChip').textContent=first;
-    document.getElementById('handle').textContent=person.username?'@'+person.username:'Telegram';
-  }
-  if(birthInput.value)document.getElementById('birthLabel').textContent=birthInput.value+' · изменить';
-  if (params.get('blockId') || params.get('tab') === 'reward') {
-    switchTab('reward');
-  } else if (params.get('tab') === 'matrix') {
-    switchTab('matrix');
-  } else switchTab(['profile','card'].includes(params.get('tab'))?params.get('tab'):'home');
+  const logoEl = document.querySelector('.brand img.logo');
+  const chatAvEl = document.getElementById('chatAvatar');
+  if (logoEl && chatAvEl) chatAvEl.src = logoEl.src;
 
+  const DEFAULT_SECTIONS = [
+    { code: 'chan_personality', name: '🧠 Личные качества', badge: '1-й бесплатно 🎁' },
+    { code: 'chan_past_life', name: '🕯 Прошлая жизнь', badge: '1 💎' },
+    { code: 'chan_scenario', name: '🎭 Жизненный сценарий', badge: '1 💎' },
+    { code: 'chan_talents', name: '🎨 Таланты', badge: '1 💎' },
+    { code: 'chan_purpose', name: '🌟 Предназначение', badge: '1 💎' },
+    { code: 'chan_money', name: '💰 Деньги', badge: '1 💎' },
+    { code: 'chan_programs', name: '🧬 Программы', badge: '1 💎' },
+    { code: 'chan_parents', name: '🌿 Родители', badge: '1 💎' },
+    { code: 'chan_children', name: '🌱 Дети', badge: '1 💎' },
+    { code: 'chan_rel', name: '❤️ Отношения', badge: '1 💎' },
+    { code: 'chan_year', name: '🗓 Прогноз на год', badge: 'Бесплатно' },
+    { code: 'chan_health', name: '🌿 Карта здоровья', badge: '1 💎' }
+  ];
+
+  const DEFAULT_ZODIACS = [
+    { name: '♈ Овен', key: 'zodiac_aries' },
+    { name: '♉ Телец', key: 'zodiac_taurus' },
+    { name: '♊ Близнецы', key: 'zodiac_gemini' },
+    { name: '♋ Рак', key: 'zodiac_cancer' },
+    { name: '♌ Лев', key: 'zodiac_leo' },
+    { name: '♍ Дева', key: 'zodiac_virgo' },
+    { name: '♎ Весы', key: 'zodiac_libra' },
+    { name: '♏ Скорпион', key: 'zodiac_scorpio' },
+    { name: '♐ Стрелец', key: 'zodiac_sagittarius' },
+    { name: '♑ Козерог', key: 'zodiac_capricorn' },
+    { name: '♒ Водолей', key: 'zodiac_aquarius' },
+    { name: '♓ Рыбы', key: 'zodiac_pisces' }
+  ];
+
+  let serverUser = null;
+  let serverSections = DEFAULT_SECTIONS.slice();
+  let activeMatrixCode = '';
+  let chatMessages = [];
+  const readingDiscussions = {};
+
+  function escHtml(s) {
+    return String(s || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderMd(s) {
+    let out = escHtml(s);
+    out = out.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+    out = out.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>');
+    out = out.replace(/(^|[^\w])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
+    return out;
+  }
+
+  function renderNeedCrystalsHtml(msg) {
+    return `
+      <div class="need-crystals-box">
+        <div>💫 ${escHtml(msg || 'Недостаточно кристаллов для этого действия.')}</div>
+        <div class="need-crystals-actions">
+          <button class="btn" onclick="switchTab('reward')">📺 +1 💎 за видео</button>
+          <button class="btn btn-secondary" onclick="switchTab('profile')">💳 Пополнить баланс</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function apiCall(path, bodyObj) {
+    const headers = { 'Content-Type': 'application/json' };
+    if (tg && tg.initData) headers['X-Telegram-Init-Data'] = tg.initData;
+    const opts = { method: bodyObj === undefined ? 'GET' : 'POST', headers };
+    if (bodyObj !== undefined) opts.body = JSON.stringify(bodyObj);
+    const resp = await fetch(API_BASE + path, opts);
+    const data = await resp.json().catch(() => ({ ok: false, error: 'Ошибка ответа сервера.' }));
+    data._status = resp.status;
+    return data;
+  }
+
+  function fmtVipDate(iso) {
+    if (!iso) return '';
+    const p = String(iso).split('-');
+    return p.length === 3 ? `${p[2]}.${p[1]}.${p[0]}` : iso;
+  }
+
+  function applyServerUser(u, sectionsList) {
+    if (!u) return;
+    serverUser = u;
+    const isVip = Boolean(u.is_vip);
+    const cr = Number(u.crystals || 0);
+    const chipTxt = document.getElementById('balanceChipText');
+    if (chipTxt) chipTxt.textContent = isVip ? `👑 VIP · ${cr} 💎` : `${cr} 💎`;
+
+    const displayName = u.real_name || u.first_name || 'Гость';
+    document.getElementById('greet').textContent = displayName !== 'Гость' ? ('Привет, ' + displayName) : 'Привет';
+    document.getElementById('userChip').textContent = displayName;
+    document.getElementById('initial').textContent = Array.from(displayName)[0].toUpperCase();
+    document.getElementById('handle').textContent = u.username ? ('@' + u.username) : `Баланс: ${cr} 💎`;
+
+    const vipLine = document.getElementById('profileVipLine');
+    if (vipLine) {
+      vipLine.textContent = isVip
+        ? `👑 VIP-безлимит активен до ${fmtVipDate(u.vip_until)} · Баланс: ${cr} 💎`
+        : `💎 Твой баланс: ${cr} кристаллов`;
+    }
+
+    const pHead = document.getElementById('profileBalanceHeading');
+    if (pHead) pHead.textContent = `💎 Баланс: ${cr} кристаллов`;
+
+    const refLbl = document.getElementById('refCountLabel');
+    if (refLbl) refLbl.textContent = `Приглашено друзей: ${u.referrals_count || 0} · Тебе +2 💎 и подруге +1 💎`;
+
+    const nameIn = document.getElementById('profileNameInput');
+    if (nameIn && u.real_name && !nameIn.value) nameIn.value = u.real_name;
+    const dobIn = document.getElementById('profileDobInput');
+    if (dobIn && u.birth_date && !dobIn.value) dobIn.value = u.birth_date;
+    if (u.birth_date && !birthInput.value) {
+      birthInput.value = u.birth_date;
+      if (!matrixRenderedOnce) calcMatrix(true);
+    }
+
+    // Обновляем подписи цен для VIP
+    const threeBtn = document.getElementById('threeRunBtn');
+    if (threeBtn && !threeBtn.disabled) {
+      threeBtn.textContent = isVip ? '👑 Разложить 3 карты (VIP)' : '🔮 Разложить 3 карты (3 💎)';
+    }
+    const extraBtn = document.getElementById('extraCardBtn');
+    if (extraBtn && !extraBtn.disabled) {
+      extraBtn.textContent = isVip ? '👑 Дополнительная карта (VIP)' : '🃏 Дополнительная карта (1 💎)';
+    }
+    const homeThree = document.getElementById('homeThreePrice');
+    if (homeThree) homeThree.textContent = isVip ? '3 карты · VIP 👑' : '3 карты · 3 💎';
+    const homeChat = document.getElementById('homeChatPrice');
+    if (homeChat) homeChat.textContent = isVip ? 'Личный чат · VIP 👑' : 'Личный чат · 1 💎';
+    const chatSub = document.getElementById('chatSubtitle');
+    if (chatSub) chatSub.textContent = isVip ? '👑 VIP-безлимит · Личный разбор по Матрице' : 'Личный разбор по твоей Матрице · 1 💎 за вопрос';
+
+    if (typeof u.ads_remaining_today === 'number') {
+      const watched = Math.max(0, 5 - u.ads_remaining_today);
+      try { localStorage.setItem('lilith_ads_' + todayKey(), String(watched)); } catch (e) {}
+      renderAdsCounter();
+    }
+
+    if (Array.isArray(sectionsList)) {
+      serverSections = sectionsList;
+      renderMatrixSectionsList();
+    }
+  }
+
+  // ── Подбор иллюстрации Райдера–Уэйта для любой карты ───────────────
+  function findScanForCard(rawName) {
+    const s = String(rawName || '');
+    const map = [
+      ['Шут', 0], ['Дурак', 0], ['Маг', 1], ['Верховная Жрица', 2], ['Императрица', 3],
+      ['Император', 4], ['Иерофант', 5], ['Влюблен', 6], ['Влюблён', 6], ['Колесница', 7],
+      ['Сила', 8], ['Отшельник', 9], ['Колесо Фортуны', 10], ['Справедливость', 11],
+      ['Повешенный', 12], ['Смерть', 13], ['Умеренность', 14], ['Дьявол', 15],
+      ['Башня', 16], ['Звезда', 17], ['Луна', 18], ['Солнце', 19], ['Суд', 20], ['Мир', 21]
+    ];
+    for (const [kw, idx] of map) {
+      if (s.includes(kw)) return scans[idx];
+    }
+    return '';
+  }
+
+  function suitIconForCard(rawName) {
+    const s = String(rawName || '');
+    if (s.includes('Кубк')) return '🏆';
+    if (s.includes('Жезл')) return '🪄';
+    if (s.includes('Меч')) return '⚔️';
+    if (s.includes('Пентакл')) return '🪙';
+    return '🔮';
+  }
+
+  // ── Бесплатное обсуждение любого расклада Таро (до 3 реплик) ───────
+  function buildDiscussionHtml(key, cardsSummary, initialReading) {
+    readingDiscussions[key] = { cardsSummary, initialReading, history: [] };
+    return `
+      <div class="discuss-wrap" id="disc-${key}">
+        <div class="discuss-title">💬 Обсудить этот расклад с Лилит (бесплатно, до 3 вопросов)</div>
+        <div class="discuss-log" id="disc-log-${key}"></div>
+        <div class="inline-form" id="disc-form-${key}">
+          <input class="text-input" id="disc-in-${key}" type="text" maxlength="400" placeholder="Уточни деталь по раскладу…" onkeydown="if(event.key==='Enter')sendDiscussionInApp('${key}')" />
+          <button class="send-mini" id="disc-btn-${key}" onclick="sendDiscussionInApp('${key}')">Спросить</button>
+        </div>
+      </div>
+    `;
+  }
+
+  async function sendDiscussionInApp(key) {
+    const st = readingDiscussions[key];
+    if (!st) return;
+    const inp = document.getElementById('disc-in-' + key);
+    const btn = document.getElementById('disc-btn-' + key);
+    const log = document.getElementById('disc-log-' + key);
+    const text = (inp.value || '').trim();
+    if (!text) return;
+    haptic('light');
+    inp.disabled = true;
+    btn.disabled = true;
+    btn.textContent = '…';
+    log.insertAdjacentHTML('beforeend', `<div class="d-msg u">${escHtml(text)}</div>`);
+    inp.value = '';
+    try {
+      const res = await apiCall('/tarot/discuss', {
+        cards_summary: st.cardsSummary,
+        initial_reading: st.initialReading,
+        history: st.history,
+        comment: text
+      });
+      if (!res.ok) {
+        log.insertAdjacentHTML('beforeend', `<div class="d-msg b">⚠️ ${escHtml(res.error || 'Попробуй ещё раз.')}</div>`);
+      } else {
+        st.history.push({ user: text, bot: res.reply });
+        log.insertAdjacentHTML('beforeend', `<div class="d-msg b">${renderMd(res.reply)}</div>`);
+        if (st.history.length >= 3) {
+          document.getElementById('disc-form-' + key).innerHTML =
+            `<button class="btn btn-secondary" onclick="switchTab('chat')" style="min-height:38px;font-size:12.5px;">💬 Продолжить разговор в Чате с Лилит</button>`;
+          return;
+        }
+      }
+    } catch (e) {
+      log.insertAdjacentHTML('beforeend', `<div class="d-msg b">⚠️ Ошибка сети. Проверь интернет и попробуй снова.</div>`);
+    }
+    inp.disabled = false;
+    btn.disabled = false;
+    btn.textContent = 'Спросить';
+  }
+
+  // ── 1. ИИ-разбор Карты дня и Доп. карта прямо в Mini App ──────────
+  async function loadDailyAiReading() {
+    haptic('medium');
+    const wrap = document.getElementById('dailyAiWrap');
+    const btn = document.getElementById('drawBtn');
+    btn.disabled = true;
+    btn.textContent = '⏳ Лилит готовит глубокий разбор…';
+    try {
+      const res = await apiCall('/tarot/daily', {});
+      if (!res.ok) {
+        wrap.innerHTML = `<div class="ai-report">⚠️ ${escHtml(res.error || 'Не удалось загрузить разбор.')}</div>`;
+        btn.disabled = false;
+        btn.textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
+        return;
+      }
+      if (res.user) applyServerUser(res.user);
+      wrap.innerHTML = `<div class="ai-report">${renderMd(res.text)}</div>` + buildDiscussionHtml('daily', res.card, res.text);
+      btn.style.display = 'none';
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Не удалось связаться с сервером Лилит. Открой приложение внутри Telegram ✨</div>`;
+      btn.disabled = false;
+      btn.textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
+    }
+  }
+
+  async function drawExtraCardInApp() {
+    haptic('medium');
+    const btn = document.getElementById('extraCardBtn');
+    const wrap = document.getElementById('extraCardWrap');
+    btn.disabled = true;
+    btn.textContent = '⏳ Тасую полную колоду…';
+    try {
+      const res = await apiCall('/tarot/extra', {});
+      if (!res.ok) {
+        wrap.innerHTML = res.need_crystals
+          ? renderNeedCrystalsHtml(res.error)
+          : `<div class="ai-report">⚠️ ${escHtml(res.error || 'Не удалось вытянуть карту.')}</div>`;
+      } else {
+        if (res.user) applyServerUser(res.user);
+        const scanUrl = findScanForCard(res.raw_name || res.card);
+        const artHtml = scanUrl
+          ? `<img class="mini-art ${res.is_reversed ? 'rev' : ''}" src="${scanUrl}" alt="" referrerpolicy="no-referrer" style="margin:6px auto;display:block;">`
+          : `<div class="mini-fallback" style="margin:6px auto;">${suitIconForCard(res.card)}</div>`;
+        const discKey = 'extra_' + Date.now();
+        wrap.innerHTML = `
+          <div class="ai-report" style="margin-top:10px;">
+            <div style="text-align:center;margin-bottom:8px;">
+              <span class="daily-tag">🃏 Дополнительная карта</span>
+              ${artHtml}
+              <strong style="font-size:15px;">${escHtml(res.card)}</strong>
+            </div>
+            ${renderMd(res.text)}
+          </div>
+          ${buildDiscussionHtml(discKey, res.card, res.text)}
+        `;
+      }
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Ошибка сети. Попробуй ещё раз.</div>`;
+    }
+    btn.disabled = false;
+    btn.textContent = (serverUser && serverUser.is_vip) ? '👑 Ещё одна карта (VIP)' : '🃏 Дополнительная карта (1 💎)';
+  }
+
+  // ── 2. Расклад на 3 карты (3 💎) прямо в Mini App ─────────────────
+  async function runThreeCardsInApp() {
+    haptic('medium');
+    const btn = document.getElementById('threeRunBtn');
+    const qIn = document.getElementById('threeQuestionInput');
+    const wrap = document.getElementById('threeResultWrap');
+    const question = (qIn.value || '').trim();
+    btn.disabled = true;
+    btn.textContent = '⏳ Раскладываю 3 карты и читаю связку…';
+    try {
+      const res = await apiCall('/tarot/three', { question });
+      if (!res.ok) {
+        wrap.innerHTML = res.need_crystals
+          ? renderNeedCrystalsHtml(res.error)
+          : `<div class="ai-report">⚠️ ${escHtml(res.error || 'Не удалось выполнить расклад.')}</div>`;
+      } else {
+        if (res.user) applyServerUser(res.user);
+        const cardsHtml = (res.cards || []).map((c) => {
+          const sc = findScanForCard(c.raw_name || c.name);
+          const media = sc
+            ? `<img class="mini-art ${c.is_reversed ? 'rev' : ''}" src="${sc}" alt="" referrerpolicy="no-referrer">`
+            : `<div class="mini-fallback">${suitIconForCard(c.name)}</div>`;
+          return `<div class="mini-card"><span class="mini-pos">${escHtml(c.position)}</span>${media}<div class="mini-name">${escHtml(c.name)}</div></div>`;
+        }).join('');
+        const discKey = 'three_' + Date.now();
+        wrap.innerHTML = `
+          <div class="spread-grid">${cardsHtml}</div>
+          <div class="ai-report">${renderMd(res.text)}</div>
+          ${buildDiscussionHtml(discKey, res.cards_summary, res.text)}
+        `;
+      }
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Ошибка соединения с сервером. Попробуй ещё раз.</div>`;
+    }
+    btn.disabled = false;
+    btn.textContent = (serverUser && serverUser.is_vip) ? '👑 Новый расклад на 3 карты (VIP)' : '🔮 Разложить 3 карты (3 💎)';
+  }
+
+  // ── 3. Гороскоп 12 знаков ──────────────────────────────────────────
+  function renderZodiacGrid() {
+    const grid = document.getElementById('zodiacGrid');
+    if (!grid) return;
+    grid.innerHTML = DEFAULT_ZODIACS.map((z) =>
+      `<button class="z-btn" id="zbtn-${z.key}" onclick="loadHoroscopeInApp('${z.key}')">${escHtml(z.name)}</button>`
+    ).join('');
+  }
+  renderZodiacGrid();
+
+  async function loadHoroscopeInApp(signKey) {
+    haptic('light');
+    document.querySelectorAll('.z-btn').forEach((b) => b.classList.toggle('active', b.id === 'zbtn-' + signKey));
+    const wrap = document.getElementById('horoscopeResultWrap');
+    wrap.innerHTML = `<div class="ai-report">🌌 Лилит смотрит звёздный настрой на сегодня…</div>`;
+    try {
+      const res = await apiCall('/horoscope', { sign_key: signKey });
+      if (!res.ok) {
+        wrap.innerHTML = `<div class="ai-report">⚠️ ${escHtml(res.error || 'Попробуй ещё раз.')}</div>`;
+        return;
+      }
+      wrap.innerHTML = `<div class="ai-report"><strong>✨ ${escHtml(res.sign_name)}</strong>\n\n${renderMd(res.text)}</div>`;
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Не удалось загрузить гороскоп. Открой приложение в Telegram ✨</div>`;
+    }
+  }
+
+  // ── 4. Отдельный Чат «Спросить Лилит» в Mini App ──────────────────
+  function scrollChatBottom() {
+    const feed = document.getElementById('chatFeed');
+    if (feed) feed.scrollTop = feed.scrollHeight;
+  }
+
+  function renderChatFeed() {
+    const feed = document.getElementById('chatFeed');
+    if (!feed) return;
+    const welcomeHtml = `
+      <div class="c-row assistant">
+        <div class="c-bubble">Привет! Я Лилит ✨🤍\nРасскажи, о чём сейчас думаешь или в чём сомневаешься — разберём твою ситуацию по душам с опорой на твою Матрицу.</div>
+        ${chatMessages.length === 0 ? `
+        <div class="quick-chips">
+          <button class="chip-btn" onclick="prefillChat('Что сейчас происходит в моих отношениях и на что обратить внимание?')">❤️ Про отношения</button>
+          <button class="chip-btn" onclick="prefillChat('Где сейчас моя точка роста в деньгах и работе?')">💰 Про работу и деньги</button>
+          <button class="chip-btn" onclick="prefillChat('Как мне сейчас восстановить ресурс и не выгореть?')">🌿 Про ресурс и силы</button>
+        </div>` : ''}
+      </div>
+    `;
+    const itemsHtml = chatMessages.map((m) => `
+      <div class="c-row ${m.role === 'user' ? 'user' : 'assistant'}">
+        <div class="c-bubble">${m.role === 'user' ? escHtml(m.content) : renderMd(m.content)}</div>
+      </div>
+    `).join('');
+    feed.innerHTML = welcomeHtml + itemsHtml;
+    scrollChatBottom();
+  }
+  renderChatFeed();
+
+  function prefillChat(txt) {
+    const inp = document.getElementById('chatInput');
+    inp.value = txt;
+    inp.focus();
+  }
+
+  const chatInputEl = document.getElementById('chatInput');
+  if (chatInputEl) {
+    chatInputEl.addEventListener('input', () => {
+      chatInputEl.style.height = '42px';
+      chatInputEl.style.height = Math.min(110, chatInputEl.scrollHeight) + 'px';
+    });
+    chatInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendChatInApp();
+      }
+    });
+  }
+
+  let chatSending = false;
+  async function sendChatInApp() {
+    if (chatSending) return;
+    const inp = document.getElementById('chatInput');
+    const errWrap = document.getElementById('chatErrorWrap');
+    const text = (inp.value || '').trim();
+    if (!text) return;
+    if (text.length < 3) {
+      errWrap.innerHTML = `<div class="status-msg status-err">Напиши вопрос чуть подробнее ✨</div>`;
+      return;
+    }
+    errWrap.innerHTML = '';
+    haptic('medium');
+    chatSending = true;
+    document.getElementById('chatSendBtn').disabled = true;
+
+    chatMessages.push({ role: 'user', content: text });
+    inp.value = '';
+    inp.style.height = '42px';
+    renderChatFeed();
+
+    const feed = document.getElementById('chatFeed');
+    const typingEl = document.createElement('div');
+    typingEl.className = 'c-row assistant';
+    typingEl.innerHTML = `<div class="c-bubble">💭 <em>Лилит вчитывается в твой вопрос и сверяется с Матрицей…</em></div>`;
+    feed.appendChild(typingEl);
+    scrollChatBottom();
+
+    try {
+      const res = await apiCall('/chat', { message: text });
+      typingEl.remove();
+      if (!res.ok) {
+        chatMessages.pop();
+        inp.value = text;
+        renderChatFeed();
+        errWrap.innerHTML = res.need_crystals
+          ? renderNeedCrystalsHtml(res.error)
+          : `<div class="status-msg status-err">⚠️ ${escHtml(res.error || 'Не удалось отправить сообщение.')}</div>`;
+      } else {
+        if (res.user) applyServerUser(res.user);
+        chatMessages.push({ role: 'assistant', content: res.reply });
+        renderChatFeed();
+      }
+    } catch (e) {
+      typingEl.remove();
+      chatMessages.pop();
+      inp.value = text;
+      renderChatFeed();
+      errWrap.innerHTML = `<div class="status-msg status-err">⚠️ Ошибка соединения. Открой приложение внутри Telegram.</div>`;
+    }
+    chatSending = false;
+    document.getElementById('chatSendBtn').disabled = false;
+  }
+
+  async function clearChatInApp() {
+    haptic('light');
+    chatMessages = [];
+    document.getElementById('chatErrorWrap').innerHTML = '';
+    renderChatFeed();
+    if (tg && tg.initData) apiCall('/chat/clear', {}).catch(() => {});
+  }
+
+  // ── 5. 12 ИИ-разборов Матрицы Судьбы прямо в Mini App ─────────────
+  function renderMatrixSectionsList() {
+    const listEl = document.getElementById('matrixSectionsList');
+    if (!listEl) return;
+    listEl.innerHTML = serverSections.map((s) => `
+      <button class="sec-btn ${activeMatrixCode === s.code ? 'active' : ''}" onclick="openMatrixSectionInApp('${s.code}')">
+        <span>${escHtml(s.name)}</span>
+        <span class="sec-badge">${escHtml(s.badge || '1 💎')}</span>
+      </button>
+    `).join('');
+  }
+  renderMatrixSectionsList();
+
+  let matrixLoading = false;
+  async function openMatrixSectionInApp(code) {
+    if (matrixLoading) return;
+    haptic('medium');
+    const dob = (birthInput.value || '').trim();
+    const wrap = document.getElementById('matrixReportWrap');
+    if (!dob) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Сначала введи дату рождения выше и нажми «Построить» ✨</div>`;
+      birthInput.focus();
+      return;
+    }
+    activeMatrixCode = code;
+    renderMatrixSectionsList();
+    const secObj = serverSections.find((x) => x.code === code);
+    const title = secObj ? secObj.name : 'Разбор раздела';
+    matrixLoading = true;
+    wrap.innerHTML = `<div class="ai-report">🔮 <strong>${escHtml(title)}</strong>\n\nЛилит собирает глубокий разбор по твоей дате рождения (${escHtml(dob)})… Подожди пару секунд ✨</div>`;
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    try {
+      const res = await apiCall('/matrix/section', { code, birth_date: dob });
+      if (!res.ok) {
+        wrap.innerHTML = res.need_crystals
+          ? renderNeedCrystalsHtml(res.error)
+          : `<div class="ai-report">⚠️ ${escHtml(res.error || 'Не удалось открыть раздел.')}</div>`;
+      } else {
+        if (res.user) applyServerUser(res.user, res.sections);
+        wrap.innerHTML = `
+          <div class="ai-report" style="margin-bottom:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+              <strong>${escHtml(res.name)}</strong>
+              <button class="ghost-btn" onclick="document.getElementById('matrixReportWrap').innerHTML=''">Свернуть</button>
+            </div>
+            ${renderMd(res.text)}
+          </div>
+        `;
+      }
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report">⚠️ Не удалось загрузить разбор. Открой приложение внутри Telegram ✨</div>`;
+    }
+    matrixLoading = false;
+  }
+
+  // ── 6. Профиль, Оплата (RollyPay СБП/Крипта + Stars) и Рефералка ──
+  const profDobInput = document.getElementById('profileDobInput');
+  if (profDobInput) {
+    profDobInput.addEventListener('input', () => {
+      const d = profDobInput.value.replace(/\D/g, '').slice(0, 8);
+      profDobInput.value = d.length > 4 ? `${d.slice(0,2)}.${d.slice(2,4)}.${d.slice(4)}` : (d.length > 2 ? `${d.slice(0,2)}.${d.slice(2)}` : d);
+    });
+  }
+
+  async function saveProfileInApp() {
+    haptic('light');
+    const nameVal = (document.getElementById('profileNameInput').value || '').trim();
+    const dobVal = (document.getElementById('profileDobInput').value || '').trim();
+    const msg = document.getElementById('profileSaveMsg');
+    msg.textContent = 'Сохраняем…';
+    msg.className = 'status-msg';
+    try {
+      const res = await apiCall('/profile', { real_name: nameVal, birth_date: dobVal });
+      if (!res.ok) {
+        msg.textContent = res.error || 'Проверь введённые данные.';
+        msg.className = 'status-msg status-err';
+        return;
+      }
+      if (dobVal) {
+        birthInput.value = res.user.birth_date || dobVal;
+        calcMatrix(true);
+      }
+      applyServerUser(res.user, res.sections);
+      msg.textContent = '✅ Данные профиля сохранены!';
+      msg.className = 'status-msg status-ok';
+    } catch (e) {
+      msg.textContent = 'Открой приложение внутри Telegram для сохранения профиля.';
+      msg.className = 'status-msg status-err';
+    }
+  }
+
+  async function buyTariffInApp(productCode, method) {
+    haptic('medium');
+    const wrap = document.getElementById('paymentStatusWrap');
+    wrap.innerHTML = `<div class="ai-report" style="margin-bottom:8px;">⏳ Создаём счёт на оплату…</div>`;
+    try {
+      const res = await apiCall('/payment/create', { product_code: productCode, method });
+      if (!res.ok) {
+        wrap.innerHTML = `<div class="ai-report" style="margin-bottom:8px;">⚠️ ${escHtml(res.error || 'Ошибка создания счёта.')}</div>`;
+        return;
+      }
+      if (res.method === 'stars' && res.invoice_url) {
+        wrap.innerHTML = '';
+        if (tg && tg.openInvoice) {
+          tg.openInvoice(res.invoice_url, (status) => {
+            if (status === 'paid') {
+              wrap.innerHTML = `<div class="ai-report" style="margin-bottom:8px;">🎉 Оплата Stars прошла успешно! Обновляем баланс…</div>`;
+              setTimeout(loadServerState, 1200);
+            }
+          });
+        } else {
+          openExternal(res.invoice_url);
+        }
+        return;
+      }
+      wrap.innerHTML = `
+        <div class="ai-report" style="margin-bottom:10px;text-align:center;">
+          <strong>💳 ${escHtml(res.title)} (${escHtml(res.price_display)})</strong>\n\nНажми кнопку ниже для оплаты через СБП (QR / банк) или Крипту, а после оплаты нажми «Проверить оплату»:
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+            <a class="btn" href="${escHtml(res.pay_url)}" target="_blank" rel="noopener" onclick="return openExternal(this.href)" style="text-decoration:none;">💳 Перейти к оплате (${escHtml(res.price_display)})</a>
+            <button class="btn btn-secondary" onclick="checkOrderInApp('${escHtml(res.order_id)}')">🔄 Проверить оплату</button>
+          </div>
+          <div class="status-msg" id="orderCheckMsg"></div>
+        </div>
+      `;
+    } catch (e) {
+      wrap.innerHTML = `<div class="ai-report" style="margin-bottom:8px;">⚠️ Не удалось создать счёт. Проверь подключение.</div>`;
+    }
+  }
+
+  async function checkOrderInApp(orderId) {
+    haptic('light');
+    const msgEl = document.getElementById('orderCheckMsg');
+    if (msgEl) { msgEl.textContent = 'Проверяем статус платежа…'; msgEl.className = 'status-msg'; }
+    try {
+      const res = await apiCall('/payment/check', { order_id: orderId });
+      if (res.user) applyServerUser(res.user);
+      if (res.paid) {
+        document.getElementById('paymentStatusWrap').innerHTML = `<div class="ai-report" style="margin-bottom:10px;">${escHtml(res.message)}</div>`;
+      } else if (msgEl) {
+        msgEl.textContent = res.message || 'Оплата пока не поступила.';
+      }
+    } catch (e) {
+      if (msgEl) msgEl.textContent = 'Попробуй нажать ещё раз через пару секунд.';
+    }
+  }
+
+  function shareReferralInApp() {
+    haptic('light');
+    const uid = (serverUser && serverUser.user_id) || currentUserId;
+    const refLink = `https://t.me/lilith_taro_bot?start=ref_${uid}`;
+    const text = 'Смотри, какое классное приложение Таро и Матрицы Судьбы у Лилит! Заходи — тебе дадут бесплатные кристаллы ✨🔮';
+    const shareUrl = `https://t.me/share/url?url=${encodeURIComponent(refLink)}&text=${encodeURIComponent(text)}`;
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(shareUrl);
+    } else {
+      window.open(shareUrl, '_blank');
+    }
+  }
+
+  // ── Первичная загрузка состояния пользователя с сервера ────────────
+  async function loadServerState() {
+    if (!tg || !tg.initData) return;
+    try {
+      const res = await apiCall('/state');
+      if (!res || !res.ok) return;
+      applyServerUser(res.user, res.sections);
+      if (Array.isArray(res.chat_history) && res.chat_history.length > 0 && chatMessages.length === 0) {
+        chatMessages = res.chat_history;
+        renderChatFeed();
+      }
+      if (res.daily_reading && res.daily_reading.text) {
+        const wrap = document.getElementById('dailyAiWrap');
+        if (wrap && !wrap.innerHTML) {
+          if (!dailyOpened) openDailyCardOnly();
+          wrap.innerHTML = `<div class="ai-report">${renderMd(res.daily_reading.text)}</div>` +
+            buildDiscussionHtml('daily', res.daily_reading.card, res.daily_reading.text);
+          document.getElementById('drawBtn').style.display = 'none';
+        }
+      }
+    } catch (e) {}
+  }
+
+  // ── Инициализация экрана и вкладок ─────────────────────────────────
+  const person = tg?.initDataUnsafe?.user;
+  const first = person?.first_name?.trim();
+  document.getElementById('today').textContent = new Intl.DateTimeFormat('ru-RU', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'Europe/Moscow' }).format(new Date());
+  document.getElementById('greet').textContent = first ? 'Привет, ' + first : 'Привет';
+  if (first) {
+    document.getElementById('initial').textContent = Array.from(first)[0].toUpperCase();
+    document.getElementById('userChip').textContent = first;
+    document.getElementById('handle').textContent = person.username ? '@' + person.username : 'Telegram';
+  }
+  if (birthInput.value) {
+    document.getElementById('birthLabel').textContent = birthInput.value + ' · изменить';
+    if (profDobInput) profDobInput.value = birthInput.value;
+  }
+
+  const initialTab = params.get('blockId') ? 'reward' : (params.get('tab') || 'home');
+  if (['reward', 'matrix', 'profile', 'balance', 'card', 'three', 'horoscope', 'chat', 'home'].includes(initialTab)) {
+    switchTab(initialTab);
+  } else {
+    switchTab('home');
+  }
+  loadServerState();
+
+  // ── AdsGram Rewarded Video (БЕЗ паузы 5 минут!) ────────────────────
   function getAdsCountToday() {
     const key = 'lilith_ads_' + todayKey();
     return Number(localStorage.getItem(key) || '0');
@@ -1472,6 +2367,12 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     const btn = document.getElementById('watchBtn');
     const status = document.getElementById('adStatus');
 
+    if (getAdsCountToday() >= 5) {
+      status.textContent = '🌙 Дневной лимит 5 из 5 роликов достигнут. Новые ролики появятся завтра ✨';
+      status.className = 'status-msg';
+      return;
+    }
+
     if (!AdController) {
       status.textContent = 'Рекламный блок сейчас на подключении. Попробуй чуть позже ✨';
       status.className = 'status-msg status-err';
@@ -1487,9 +2388,17 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     AdController.show()
       .then(() => {
         incAdsCountToday();
-        status.textContent = '🎉 Готово! +1 кристалл 💎 зачислен на твой баланс в боте!';
+        const watched = getAdsCountToday();
+        status.textContent = '🎉 Готово! +1 кристалл 💎 зачислен на твой баланс!';
         status.className = 'status-msg status-ok';
-        btn.textContent = '✅ Кристалл получен!';
+        if (watched < 5) {
+          adStarted = false;
+          btn.disabled = false;
+          btn.textContent = '📺 Смотреть ещё видео (+1 💎)';
+        } else {
+          btn.textContent = '🌙 Дневной лимит 5 из 5 достигнут';
+        }
+        setTimeout(loadServerState, 1500);
       })
       .catch((err) => {
         console.error('AdsGram show error:', err);
@@ -1499,18 +2408,6 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
         status.textContent = 'Реклама сейчас не загрузилась или просмотр был прерван. Попробуй снова.';
         status.className = 'status-msg status-err';
       });
-  }
-
-  function openBot(startParam) {
-    haptic('light');
-    const url = startParam
-      ? `https://t.me/lilith_taro_bot?start=${encodeURIComponent(startParam)}`
-      : 'https://t.me/lilith_taro_bot';
-    if (tg && tg.openTelegramLink) {
-      tg.openTelegramLink(url);
-    } else {
-      window.open(url, '_blank');
-    }
   }
 
   function openExternal(url) {
