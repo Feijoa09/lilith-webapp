@@ -294,6 +294,10 @@
     /* Buttons */
     .btn {
       width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
       padding: 13px 15px;
       border: none;
       border-radius: 14px;
@@ -958,21 +962,21 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
         <div class="tariff-item">
           <div class="tariff-top"><strong>⚡️ 10 кристаллов</strong><span>99 ₽ · 50 ⭐️</span></div>
           <div class="tariff-btns">
-            <button class="t-btn" onclick="buyTariffInApp('pack_10','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn" onclick="buyTariffInApp('pack_10','rollypay')">💳 СБП</button>
             <button class="t-btn alt" onclick="buyTariffInApp('pack_10','stars')">⭐️ 50 Stars</button>
           </div>
         </div>
         <div class="tariff-item">
           <div class="tariff-top"><strong>🔮 30 кристаллов (−20%)</strong><span>249 ₽ · 125 ⭐️</span></div>
           <div class="tariff-btns">
-            <button class="t-btn" onclick="buyTariffInApp('pack_30','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn" onclick="buyTariffInApp('pack_30','rollypay')">💳 СБП</button>
             <button class="t-btn alt" onclick="buyTariffInApp('pack_30','stars')">⭐️ 125 Stars</button>
           </div>
         </div>
         <div class="tariff-item">
           <div class="tariff-top"><strong>👑 VIP-безлимит на 30 дней</strong><span>390 ₽ · 195 ⭐️</span></div>
           <div class="tariff-btns">
-            <button class="t-btn" onclick="buyTariffInApp('vip_30','rollypay')">💳 СБП / Крипта</button>
+            <button class="t-btn" onclick="buyTariffInApp('vip_30','rollypay')">💳 СБП</button>
             <button class="t-btn alt" onclick="buyTariffInApp('vip_30','stars')">⭐️ 195 Stars</button>
           </div>
         </div>
@@ -990,7 +994,7 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       <a href="https://telegra.ph/Polzovatelskoe-soglashenie-12-07-64" target="_blank" rel="noopener" onclick="return openExternal(this.href)">Пользовательское соглашение</a>
       <a href="mailto:lilithwisesupport@gmail.com">Поддержка: lilithwisesupport@gmail.com</a>
     </div>
-    <div class="footer-link">v3.1 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
+    <div class="footer-link">v3.3 · @lilith_taro_bot · Таро и Матрица Судьбы</div>
   </section>
 </div>
 
@@ -1238,8 +1242,8 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     document.getElementById('hint').textContent=item.name+' · '+item.kw;
     document.getElementById('reveal').textContent='Посмотреть →';
     cardEl.classList.add('flipped');
-    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня открыта. Получи глубокий персональный ИИ-разбор ниже или вытяни дополнительную карту ✨';
-    document.getElementById('drawBtn').textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
+    document.getElementById('cardSubDesc').textContent = 'Твоя бесплатная карта на сегодня открыта. Получи глубокий персональный разбор ниже или вытяни дополнительную карту ✨';
+    document.getElementById('drawBtn').textContent = '✨ Подробный разбор карты (Бесплатно)';
     const extraBtn = document.getElementById('extraCardBtn');
     if (extraBtn) extraBtn.style.display = 'flex';
   }
@@ -1896,7 +1900,7 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       if (!res.ok) {
         wrap.innerHTML = `<div class="ai-report">⚠️ ${escHtml(res.error || 'Не удалось загрузить разбор.')}</div>`;
         btn.disabled = false;
-        btn.textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
+        btn.textContent = '✨ Подробный разбор карты (Бесплатно)';
         return;
       }
       if (res.user) applyServerUser(res.user);
@@ -1905,7 +1909,7 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
     } catch (e) {
       wrap.innerHTML = `<div class="ai-report">⚠️ Не удалось связаться с сервером Лилит. Открой приложение внутри Telegram ✨</div>`;
       btn.disabled = false;
-      btn.textContent = '✨ Подробный ИИ-разбор карты (Бесплатно)';
+      btn.textContent = '✨ Подробный разбор карты (Бесплатно)';
     }
   }
 
@@ -2242,7 +2246,7 @@ h1,.hero strong{font:normal 34px/1.1 Georgia,serif;letter-spacing:-.8px;overflow
       }
       wrap.innerHTML = `
         <div class="ai-report" style="margin-bottom:10px;text-align:center;">
-          <strong>💳 ${escHtml(res.title)} (${escHtml(res.price_display)})</strong>\n\nНажми кнопку ниже для оплаты через СБП (QR / банк) или Крипту, а после оплаты нажми «Проверить оплату»:
+          <strong>💳 ${escHtml(res.title)} (${escHtml(res.price_display)})</strong>\n\nНажми кнопку ниже для оплаты через СБП (QR / банк), а после оплаты нажми «Проверить оплату»:
           <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
             <a class="btn" href="${escHtml(res.pay_url)}" target="_blank" rel="noopener" onclick="return openExternal(this.href)" style="text-decoration:none;">💳 Перейти к оплате (${escHtml(res.price_display)})</a>
             <button class="btn btn-secondary" onclick="checkOrderInApp('${escHtml(res.order_id)}')">🔄 Проверить оплату</button>
